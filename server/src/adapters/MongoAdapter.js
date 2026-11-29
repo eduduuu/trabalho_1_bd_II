@@ -25,7 +25,10 @@ export class MongoAdapter extends IDatabaseAdapter {
   async connect() {
     if (this.connected && this.db) return true;
     try {
-      this.client = new MongoClient(this.uri);
+      this.client = new MongoClient(this.uri, {
+        serverSelectionTimeoutMS: 5000,
+        connectTimeoutMS: 5000,
+      });
       await this.client.connect();
       this.db = this.client.db(this.dbName);
       this.connected = true;
@@ -35,7 +38,17 @@ export class MongoAdapter extends IDatabaseAdapter {
         console.warn('[MongoAdapter] Could not connect to MongoDB:', err.message);
       }
       this.connected = false;
+      this.db = null;
       return false;
+    }
+  }
+
+  async _ensureConnected() {
+    if (!this.db || !this.client) {
+      const ok = await this.connect();
+      if (!ok || !this.db) {
+        throw new Error('Conexão com o MongoDB indisponível no momento (verifique o IP de rede no MongoDB Atlas).');
+      }
     }
   }
 
