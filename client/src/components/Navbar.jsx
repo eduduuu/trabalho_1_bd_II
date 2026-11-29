@@ -1,8 +1,8 @@
 import React from 'react';
-import { Database, Network, Table, Code2, Layers, Cpu, Server, BookOpen } from 'lucide-react';
+import { Database, Network, Table, Code2, Layers, Cpu, Server, BookOpen, RefreshCw } from 'lucide-react';
 
-export function Navbar({ activeTab, setActiveTab, status, onToggleAdapter }) {
-  const isPostgres = status?.type === 'postgres';
+export function Navbar({ activeTab, setActiveTab, status, switching, onToggleAdapter }) {
+  const isPostgres = status?.type === 'postgres' || (status?.adapter && status.adapter.includes('PostgreSQL'));
 
   return (
     <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 backdrop-blur bg-slate-900/90">
@@ -72,8 +72,8 @@ export function Navbar({ activeTab, setActiveTab, status, onToggleAdapter }) {
             </button>
           </nav>
 
-          {/* Database Adapter Status Pill */}
-          <div className="flex items-center gap-3">
+          {/* Database Adapter Status & Switcher */}
+          <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs">
               <span className="relative flex h-2 w-2">
                 <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
@@ -87,6 +87,23 @@ export function Navbar({ activeTab, setActiveTab, status, onToggleAdapter }) {
                 {status?.adapter || 'Conectando...'}
               </span>
             </div>
+
+            {onToggleAdapter && (
+              <button
+                type="button"
+                disabled={switching}
+                onClick={() => onToggleAdapter(isPostgres ? 'mongodb' : 'postgres')}
+                title={`Alternar para ${isPostgres ? 'MongoDB (NoSQL)' : 'PostgreSQL (Neon)'}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border shadow-sm ${
+                  isPostgres
+                    ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20'
+                    : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20'
+                } ${switching ? 'opacity-50 cursor-wait' : ''}`}
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${switching ? 'animate-spin' : ''}`} />
+                <span className="hidden sm:inline">Mudar para</span> {isPostgres ? 'MongoDB' : 'PostgreSQL'}
+              </button>
+            )}
           </div>
         </div>
       </div>

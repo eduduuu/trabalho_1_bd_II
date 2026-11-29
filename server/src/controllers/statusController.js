@@ -29,8 +29,7 @@ export const statusController = {
         return res.status(400).json({ success: false, error: 'Supported adapters: postgres, mongodb' });
       }
 
-      switchDatabaseAdapter(adapter);
-      process.env.DB_ADAPTER = adapter;
+      await switchDatabaseAdapter(adapter);
       const status = await queryRepo.getStatus();
 
       res.json({

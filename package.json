@@ -10,12 +10,16 @@
     "dev:client": "cd client && npm run dev",
     "build:client": "cd client && npm run build",
     "db:setup": "node database/setup.js",
+    "db:migrate:mongo": "node database/migrate-to-mongo.js",
+    "mongo:start": "docker compose up -d",
+    "mongo:stop": "docker compose down",
     "test": "node test-api.js"
   },
   "dependencies": {
     "@neon/config": "^1.10.0",
     "@neon/env": "^1.6.8",
     "dotenv": "^18.0.9",
+    "mongodb": "^7.9.1",
     "pg": "^8.23.1"
   }
 }

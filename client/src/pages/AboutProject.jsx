@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Database, GitFork, Repeat, Trophy, GraduationCap, 
-  Sparkles, BookOpen, FileText, Image as ImageIcon, ExternalLink, Download, Maximize2, X
+  Sparkles, BookOpen, FileText, Image as ImageIcon, ExternalLink, Download, Maximize2, X, Layers
 } from 'lucide-react';
 
 export function AboutProject() {
@@ -109,10 +109,53 @@ export function AboutProject() {
             <BookOpen className="h-6 w-6" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white">Sobre o Sistema: Esquema Relacional & Consultas Avançadas</h2>
+            <h2 className="text-xl font-bold text-white">Sobre o Sistema: Arquitetura Dual (PostgreSQL & MongoDB) & Consultas Avançadas</h2>
             <p className="text-xs text-slate-400">
-              Trabalho Prático de Banco de Dados II • UNESP • Modelagem Relacional & Análise de Dados
+              Trabalho Prático de Banco de Dados II • UNESP • Modelagem Relacional & NoSQL por Documentos via Padrão Adapter
             </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Dual Architecture Card */}
+      <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-500 text-white">
+            <Layers className="h-5 w-5" />
+          </div>
+          <div>
+            <h3 className="text-base font-bold text-white">Padrão Adapter: Suporte Dual Relacional & NoSQL por Documentos</h3>
+            <span className="text-xs text-slate-400">Parte 1 (PostgreSQL) e Parte 2 (MongoDB) no mesmo ecossistema</span>
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-300 leading-relaxed">
+          O sistema utiliza o padrão de projeto <strong>Adapter</strong> (<code className="text-cyan-300">IDatabaseAdapter</code>), permitindo alternar instantaneamente entre o banco <strong>PostgreSQL (Relacional)</strong> e o banco <strong>MongoDB (NoSQL por Documentos)</strong> através da Navbar sem que a interface, os controladores ou a camada de repositório sofram qualquer alteração.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
+            <div className="flex items-center gap-2 mb-2 text-cyan-400 font-semibold text-xs">
+              <Database className="h-4 w-4" />
+              <span>PostgreSQL (Parte 1 - Relacional)</span>
+            </div>
+            <ul className="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+              <li>24 tabelas com chaves primárias, estrangeiras e restrições integradas.</li>
+              <li>Consultas analíticas com <code className="text-slate-300">WITH RECURSIVE</code>, funções de janela (<code className="text-slate-300">DENSE_RANK</code>) e <code className="text-slate-300">HAVING</code>.</li>
+              <li>Hospedagem em nuvem no Neon Serverless (AWS São Paulo).</li>
+            </ul>
+          </div>
+
+          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
+            <div className="flex items-center gap-2 mb-2 text-emerald-400 font-semibold text-xs">
+              <Layers className="h-4 w-4" />
+              <span>MongoDB (Parte 2 - NoSQL por Documentos)</span>
+            </div>
+            <ul className="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+              <li>24 coleções BSON seguindo rigorosamente as entidades do MER/ER.</li>
+              <li>Consultas analíticas implementadas via <strong>Aggregation Pipelines</strong> (<code className="text-slate-300">$lookup</code>, <code className="text-slate-300">$graphLookup</code>, <code className="text-slate-300">$group</code> e <code className="text-slate-300">$match</code>).</li>
+              <li>Povoamento automatizado via script de migração (<code className="text-slate-300">migrate-to-mongo.js</code>).</li>
+            </ul>
           </div>
         </div>
       </div>

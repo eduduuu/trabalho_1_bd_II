@@ -9,6 +9,8 @@ import { api } from './services/api.js';
 export function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [status, setStatus] = useState(null);
+  const [switching, setSwitching] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     async function checkStatus() {
@@ -24,6 +26,21 @@ export function App() {
     checkStatus();
   }, []);
 
+  const handleToggleAdapter = async (targetAdapter) => {
+    setSwitching(true);
+    try {
+      const res = await api.toggleAdapter(targetAdapter);
+      if (res.success) {
+        setStatus(res);
+        setRefreshKey((prev) => prev + 1);
+      }
+    } catch (err) {
+      console.error('Failed to switch database adapter:', err);
+    } finally {
+      setSwitching(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0b1120] text-slate-100">
       {/* Top Navbar */}
@@ -31,16 +48,18 @@ export function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         status={status}
+        switching={switching}
+        onToggleAdapter={handleToggleAdapter}
       />
 
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {activeTab === 'dashboard' && (
-          <Dashboard onNavigate={setActiveTab} status={status} />
+          <Dashboard key={refreshKey} onNavigate={setActiveTab} status={status} />
         )}
-        {activeTab === 'crud' && <CrudManager />}
-        {activeTab === 'complex' && <ComplexQueries />}
-        {activeTab === 'about' && <AboutProject />}
+        {activeTab === 'crud' && <CrudManager key={refreshKey} />}
+        {activeTab === 'complex' && <ComplexQueries key={refreshKey} />}
+        {activeTab === 'about' && <AboutProject key={refreshKey} />}
       </main>
 
       {/* Footer */}

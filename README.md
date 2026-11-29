@@ -1,5 +1,5 @@
 # GraphBench: Sistema de Avaliacao e Benchmark de Grafos
-**UNESP - Trabalho Pratico de Banco de Dados II (Parte 1: Banco de Dados Relacional)**
+**UNESP - Trabalho Pratico de Banco de Dados II (Parte 1: Relacional PostgreSQL & Parte 2: NoSQL MongoDB por Documentos)**
 
 **Repositorio GitHub:** [https://github.com/eduduuu/trabalho_1_bd_II](https://github.com/eduduuu/trabalho_1_bd_II)
 
@@ -13,7 +13,12 @@
 
 ## Visao Geral do Projeto
 
-Este projeto consiste em uma plataforma full-stack completa construida com **React (Vite + Tailwind CSS)** no frontend e **Node.js (Express)** no backend, conectada a um banco de dados **PostgreSQL na nuvem via Neon Serverless** (regiao AWS Sao Paulo: `aws-sa-east-1`).
+Este projeto consiste em uma plataforma full-stack completa construida com **React (Vite + Tailwind CSS)** no frontend e **Node.js (Express)** no backend, operando sob uma arquitetura desacoplada via **Padrão Adapter** (`IDatabaseAdapter`). O sistema suporta nativamente e em tempo real dois motores de banco de dados:
+
+1. **PostgreSQL (Parte 1 - Relacional)**: Hospedado na nuvem via **Neon Serverless PostgreSQL** (regiao AWS Sao Paulo `aws-sa-east-1`), estruturado em 24 tabelas com integridade referencial, constraints, indices e consultas analiticas avancadas em SQL (`WITH RECURSIVE`, funcoes de janela `DENSE_RANK`, `HAVING`).
+2. **MongoDB (Parte 2 - NoSQL por Documentos)**: Suporte NoSQL completo orientado a documentos com 24 colecoes BSON, preservando a fidelidade ao Modelo Entidade-Relacionamento (MER/ER), com todas as operacoes CRUD e as 9 buscas analiticas implementadas via **MongoDB Aggregation Pipelines** (`$lookup`, `$graphLookup`, `$group`, `$match`, `$project`, `$sort`).
+
+A alternancia entre os bancos pode ser feita instantaneamente pela interface grafica (Navbar) com 1 clique ou via variavel de ambiente `DB_ADAPTER=postgres` ou `DB_ADAPTER=mongodb`.
 
 O sistema gerencia, analisa e visualiza benchmarks empiricos de **Sistemas e Frameworks de Processamento de Grafos em Larga Escala** (DGAP, XPGraph, GraphOne, Ligra, GraphChi, Gemini, Galois, Gunrock, PowerGraph, GraphMat, Pregel, GraphX, cuGraph), algoritmos fundamentais (PageRank, BFS, SSSP, WCC, Triangle Counting, Louvain, Tarjan SCC), estruturas de dados indexadas (CSR, Dynamic CSR, Edge Lists), especificacoes de hardware (RAM, PMEM, GPU, nos NUMA) e a rede bibliografica de artigos cientificos e citacoes entre publicacoes.
 
@@ -146,25 +151,56 @@ cd ..
 Crie o arquivo `server/.env` (ou `.env` na raiz):
 ```env
 PORT=3001
+DB_ADAPTER=postgres   # ou 'mongodb'
+
+# PostgreSQL (Parte 1 - Relacional)
 DATABASE_URL="sua-connection-string-do-postgres"
 DATABASE_URL_UNPOOLED="sua-connection-string-sem-pooler"
+
+# MongoDB (Parte 2 - NoSQL por Documentos)
+MONGODB_URI="mongodb://localhost:27017/graphdb"
 ```
 
-### 3. Compilar o Frontend e Iniciar a Aplicacao
+### 3. Como Subir e Configurar o MongoDB (Parte 2)
+
+Voce pode rodar o MongoDB localmente via Docker ou utilizar uma instancia na nuvem (MongoDB Atlas):
+
+**Opcao A: Localmente via Docker (Recomendado)**
+```bash
+# Iniciar o container MongoDB na porta 27017
+npm run mongo:start
+
+# Para parar quando terminar:
+npm run mongo:stop
+```
+
+**Opcao B: MongoDB Atlas (Nuvem Gratuita)**
+Cadastre-se no MongoDB Atlas, crie um cluster M0 gratuito e aponte a variavel `MONGODB_URI` no `.env`.
+
+**Migracao Automatica dos Dados (PostgreSQL ➔ MongoDB):**
+Para migrar todas as 24 tabelas e povoar o MongoDB automaticamente:
+```bash
+npm run db:migrate:mongo
+```
+O script conecta no PostgreSQL e transfere todos os 450 registros para 24 colecoes BSON com indices criados automaticamente.
+
+### 4. Compilar o Frontend e Iniciar a Aplicacao
 ```bash
 # Compila os assets do React com Vite
 npm run build
 
-# Inicia o servidor unificado (Node Express serve a API e o React SPA)
+# Inicia o servidor unificado (Node Express serve a API REST e o React SPA)
 npm start
 ```
 Acesse em seu navegador: **http://localhost:3001**
 
-### 4. Executar Testes Automatizados de Integracao
+Utilize o botao de alternancia na **Navbar** para trocar entre **PostgreSQL (Neon)** e **MongoDB (NoSQL)** a qualquer momento em tempo real!
+
+### 5. Executar Testes Automatizados de Integracao
 ```bash
 npm test
 ```
-Executa a suite de **14 testes automatizados de ponta a ponta**, validando conectividade com o PostgreSQL, metadados das 24 tabelas, ciclo completo de CRUD e a execucao correta de todas as consultas analiticas avancadas.
+Executa a suite de **28 testes automatizados de ponta a ponta**, validando conectividade com ambos os bancos, metadados das 24 tabelas e colecoes, ciclo completo de CRUD (Create, Read, Update, Delete) em ambos os motores e a execucao correta de todas as consultas analiticas avancadas (em SQL e em Aggregation Pipelines do MongoDB).
 
 ---
 
