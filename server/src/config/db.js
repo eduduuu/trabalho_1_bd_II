@@ -37,27 +37,32 @@ export function getDatabaseAdapter() {
 
 export async function switchDatabaseAdapter(adapterType) {
   const normalized = (adapterType || 'postgres').toLowerCase();
+  const oldAdapter = currentAdapter;
 
-  if (currentAdapter) {
-    try {
-      await currentAdapter.disconnect();
-    } catch (e) {
-      console.warn('[AdapterFactory] Warning on disconnect:', e.message);
-    }
-  }
-
+  let newAdapter;
   if (normalized === 'mongodb' || normalized === 'mongo') {
     const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/graphdb';
     console.log(`[AdapterFactory] Switching to MongoAdapter (${mongoUri})`);
-    currentAdapter = new MongoAdapter(mongoUri);
-    process.env.DB_ADAPTER = 'mongodb';
+    newAdapter = new MongoAdapter(mongoUri);
   } else {
     const pgUri = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
     console.log(`[AdapterFactory] Switching to PostgresAdapter (Neon)`);
-    currentAdapter = new PostgresAdapter(pgUri);
-    process.env.DB_ADAPTER = 'postgres';
+    newAdapter = new PostgresAdapter(pgUri);
   }
 
-  await currentAdapter.connect();
+  // Connect new adapter first before swapping to avoid in-flight request failures
+  await newAdapter.connect();
+  currentAdapter = newAdapter;
+  process.env.DB_ADAPTER = normalized === 'mongodb' || normalized === 'mongo' ? 'mongodb' : 'postgres';
+
+  // Disconnect previous adapter cleanly
+  if (oldAdapter) {
+    try {
+      await oldAdapter.disconnect();
+    } catch (e) {
+      // Ignored: cleanup of previous adapter
+    }
+  }
+
   return currentAdapter;
 }

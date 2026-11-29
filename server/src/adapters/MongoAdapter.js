@@ -31,18 +31,25 @@ export class MongoAdapter extends IDatabaseAdapter {
       this.connected = true;
       return true;
     } catch (err) {
-      console.warn('[MongoAdapter] Could not connect to MongoDB:', err.message);
+      if (!err.message.includes('Topology is closed')) {
+        console.warn('[MongoAdapter] Could not connect to MongoDB:', err.message);
+      }
       this.connected = false;
       return false;
     }
   }
 
   async disconnect() {
+    this.connected = false;
     if (this.client) {
-      await this.client.close();
+      const clientToClose = this.client;
       this.client = null;
       this.db = null;
-      this.connected = false;
+      try {
+        await clientToClose.close();
+      } catch {
+        // Ignored: client cleanup
+      }
     }
   }
 
