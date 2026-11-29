@@ -49,10 +49,10 @@ const TABLES = [
 
 async function migrate() {
   console.log('====================================================');
-  console.log('🔄 Iniciando Migração: PostgreSQL (Neon) ➔ MongoDB (NoSQL)');
+  console.log('Iniciando Migracao: PostgreSQL (Neon) -> MongoDB (NoSQL)');
   console.log('====================================================');
-  console.log(`📡 Origem (PostgreSQL): ${pgUri.split('@')[1] || 'PostgreSQL configurado'}`);
-  console.log(`🍃 Destino (MongoDB):    ${mongoUri}`);
+  console.log(`Origem (PostgreSQL): ${pgUri.split('@')[1] || 'PostgreSQL configurado'}`);
+  console.log(`Destino (MongoDB):    ${mongoUri}`);
   console.log('');
 
   const pgClient = new pg.Client({
@@ -63,18 +63,18 @@ async function migrate() {
   const mongoClient = new MongoClient(mongoUri);
 
   try {
-    console.log('🔌 Conectando ao PostgreSQL...');
+    console.log('Conectando ao PostgreSQL...');
     await pgClient.connect();
-    console.log('✅ PostgreSQL conectado com sucesso.');
+    console.log('[OK] PostgreSQL conectado com sucesso.');
 
-    console.log('🔌 Conectando ao MongoDB...');
+    console.log('Conectando ao MongoDB...');
     await mongoClient.connect();
-    console.log('✅ MongoDB conectado com sucesso.');
+    console.log('[OK] MongoDB conectado com sucesso.');
 
     const dbName = mongoUri.split('/').pop().split('?')[0] || 'graphdb';
     const db = mongoClient.db(dbName);
 
-    console.log(`\n📦 Migrando 24 entidades para a base de dados "${dbName}"...\n`);
+    console.log(`\nMigrando 24 entidades para a base de dados "${dbName}"...\n`);
 
     const summary = [];
 
@@ -137,17 +137,17 @@ async function migrate() {
       }
 
       summary.push({ tabela: table, colecao: colName, total: rows.length });
-      console.log(`  ✓ [${table}] ➔ "${colName}": ${rows.length} documentos migrados.`);
+      console.log(`  - [${table}] -> "${colName}": ${rows.length} documentos migrados.`);
     }
 
     console.log('\n====================================================');
-    console.log('🎉 Migração Concluída com Sucesso!');
-    console.log(`📊 Total de 24 coleções criadas e indexadas no MongoDB.`);
+    console.log('Migracao Concluida com Sucesso.');
+    console.log(`Total de 24 colecoes criadas e indexadas no MongoDB.`);
     const totalDocs = summary.reduce((acc, s) => acc + s.total, 0);
-    console.log(`📄 Total de documentos migrados: ${totalDocs}`);
+    console.log(`Total de documentos migrados: ${totalDocs}`);
     console.log('====================================================\n');
   } catch (err) {
-    console.error('❌ Falha na migração:', err);
+    console.error('[ERRO] Falha na migracao:', err);
     process.exit(1);
   } finally {
     await pgClient.end();

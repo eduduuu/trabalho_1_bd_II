@@ -72,7 +72,7 @@ cadeia_citacoes AS (
     prox.num_citacoes AS citacoes_atual,
     prox.data_publicacao AS data_atual, 
     c.nivel + 1 AS nivel,
-    CAST(c.caminho_recursao || ' ➔ ' || prox.titulo AS TEXT) AS caminho_recursao,
+    CAST(c.caminho_recursao || ' -> ' || prox.titulo AS TEXT) AS caminho_recursao,
     c.ids_visitados || prox.id AS ids_visitados
   FROM cadeia_citacoes c
   JOIN Artigo_Artigo aa ON c.id_atual = aa.artigo_citando_id

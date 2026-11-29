@@ -905,7 +905,7 @@ export class MongoAdapter extends IDatabaseAdapter {
             queue.push({
               id: proxId,
               nivel: curr.nivel + 1,
-              caminho: `${curr.caminho} ➔ ${proxArt?.titulo || `Artigo ${proxId}`}`,
+              caminho: `${curr.caminho} -> ${proxArt?.titulo || `Artigo ${proxId}`}`,
               visitados: [...curr.visitados, proxId],
             });
           }
@@ -959,7 +959,7 @@ export class MongoAdapter extends IDatabaseAdapter {
         proxId: v,
         passos: 1,
         caminhoIds: [idInicial, v],
-        caminhoTitulos: `${artIni.titulo} ➔ ${artigoMap.get(v)?.titulo || v}`,
+        caminhoTitulos: `${artIni.titulo} -> ${artigoMap.get(v)?.titulo || v}`,
       }));
 
       while (queue.length > 0) {
@@ -990,7 +990,7 @@ export class MongoAdapter extends IDatabaseAdapter {
                 proxId: nextId,
                 passos: item.passos + 1,
                 caminhoIds: [...item.caminhoIds, nextId],
-                caminhoTitulos: `${item.caminhoTitulos} ➔ ${nextArt?.titulo || nextId}`,
+                caminhoTitulos: `${item.caminhoTitulos} -> ${nextArt?.titulo || nextId}`,
               });
             }
           }

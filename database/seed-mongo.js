@@ -16,13 +16,13 @@ const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/graphdb';
 
 async function seedMongo() {
   console.log('====================================================');
-  console.log('🍃 Povoamento Direto do MongoDB (Modo NoSQL Standalone)');
+  console.log('Povoamento Direto do MongoDB (Modo NoSQL Standalone)');
   console.log('====================================================');
-  console.log(`📡 Conectando ao MongoDB: ${mongoUri}`);
+  console.log(`Conectando ao MongoDB: ${mongoUri}`);
 
   const seedFile = path.resolve(__dirname, 'mongo-seed-data.json');
   if (!fs.existsSync(seedFile)) {
-    console.error(`❌ Arquivo de semente "${seedFile}" não encontrado.`);
+    console.error(`[ERRO] Arquivo de semente "${seedFile}" nao encontrado.`);
     process.exit(1);
   }
 
@@ -33,11 +33,11 @@ async function seedMongo() {
 
   try {
     await client.connect();
-    console.log('✅ Conectado com sucesso ao MongoDB.');
+    console.log('[OK] Conectado com sucesso ao MongoDB.');
 
     const dbName = mongoUri.split('/').pop().split('?')[0] || 'graphdb';
     const db = client.db(dbName);
-    console.log(`📦 Inicializando base de dados "${dbName}"...\n`);
+    console.log(`Inicializando base de dados "${dbName}"...\n`);
 
     let totalDocs = 0;
     const collections = Object.keys(collectionsData);
@@ -82,16 +82,16 @@ async function seedMongo() {
         }
       }
 
-      console.log(`  ✓ Coleção "${colName}": ${docs.length} documentos inseridos e indexados.`);
+      console.log(`  - Colecao "${colName}": ${docs.length} documentos inseridos e indexados.`);
     }
 
     console.log('\n====================================================');
-    console.log('🎉 Povoamento Concluído com Sucesso!');
-    console.log(`📊 ${collections.length} coleções criadas no MongoDB.`);
-    console.log(`📄 Total de documentos inseridos: ${totalDocs}`);
+    console.log('Povoamento Concluido com Sucesso.');
+    console.log(`Total: ${collections.length} colecoes criadas no MongoDB.`);
+    console.log(`Total de documentos inseridos: ${totalDocs}`);
     console.log('====================================================\n');
   } catch (err) {
-    console.error('❌ Erro no povoamento do MongoDB:', err);
+    console.error('[ERRO] Falha no povoamento do MongoDB:', err);
     process.exit(1);
   } finally {
     await client.close();

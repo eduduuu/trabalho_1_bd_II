@@ -707,7 +707,7 @@ export class PostgresAdapter extends IDatabaseAdapter {
                 prox.num_citacoes AS citacoes_atual,
                 prox.data_publicacao AS data_atual, 
                 c.nivel + 1 AS nivel,
-                CAST(c.caminho_recursao || ' ➔ ' || prox.titulo AS TEXT) AS caminho_recursao,
+                CAST(c.caminho_recursao || ' -> ' || prox.titulo AS TEXT) AS caminho_recursao,
                 c.ids_visitados || prox.id AS ids_visitados
               FROM cadeia_citacoes c
               JOIN Artigo_Artigo aa ON c.id_atual = aa.artigo_citando_id
@@ -747,7 +747,7 @@ export class PostgresAdapter extends IDatabaseAdapter {
                 aa.artigo_citado_id AS prox_id,
                 1 AS passos,
                 ARRAY[aa.artigo_citando_id, aa.artigo_citado_id] AS caminho_ids,
-                CAST(a1.titulo || ' ➔ ' || a2.titulo AS TEXT) AS caminho_titulos,
+                CAST(a1.titulo || ' -> ' || a2.titulo AS TEXT) AS caminho_titulos,
                 (aa.artigo_citado_id = aa.artigo_citando_id) AS eh_ciclo
               FROM Artigo_Artigo aa
               JOIN Artigo a1 ON aa.artigo_citando_id = a1.id
@@ -763,7 +763,7 @@ export class PostgresAdapter extends IDatabaseAdapter {
                 prox.artigo_citado_id AS prox_id,
                 c.passos + 1,
                 c.caminho_ids || prox.artigo_citado_id,
-                CAST(c.caminho_titulos || ' ➔ ' || a_prox.titulo AS TEXT),
+                CAST(c.caminho_titulos || ' -> ' || a_prox.titulo AS TEXT),
                 (prox.artigo_citado_id = c.id_inicial)
               FROM caminhos_citacoes c
               JOIN Artigo_Artigo prox ON c.prox_id = prox.artigo_citando_id

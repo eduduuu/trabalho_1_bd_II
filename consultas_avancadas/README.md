@@ -30,7 +30,7 @@ Este diretório reúne as consultas analíticas avançadas implementadas para o 
   2. CTE `artigo_ranqueado`: atribui um ranking denso via `DENSE_RANK() OVER (ORDER BY num_citacoes DESC)` para escolher o artigo raiz (#1).
   3. `WITH RECURSIVE cadeia_citacoes`:
      - **Âncora**: Artigo raiz no nível 0, inicializando o array de nós visitados `ARRAY[r.artigo_id]`.
-     - **Recursão**: Faz join de `cadeia_citacoes` com `Artigo_Artigo` e `Artigo`, concatenando títulos no formato breadcrumb (`A ➔ B ➔ C`), incrementando o nível e verificando `NOT (prox.id = ANY(ids_visitados))` para evitar ciclos infinitos. Condição de parada: `nivel < 3`.
+     - **Recursão**: Faz join de `cadeia_citacoes` com `Artigo_Artigo` e `Artigo`, concatenando títulos no formato breadcrumb (`A -> B -> C`), incrementando o nível e verificando `NOT (prox.id = ANY(ids_visitados))` para evitar ciclos infinitos. Condição de parada: `nivel < 3`.
 
 ---
 

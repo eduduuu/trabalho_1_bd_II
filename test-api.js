@@ -26,7 +26,7 @@ async function waitForServer(retries = 20, delayMs = 500) {
 
 async function testSuite() {
   console.log('====================================================');
-  console.log('🧪 Starting Automated API & Database Verification Tests');
+  console.log('Automated API & Database Verification Tests');
   console.log('====================================================\n');
 
   let serverProcess = null;
@@ -34,7 +34,7 @@ async function testSuite() {
   // Check if server is already running
   const alreadyRunning = await waitForServer(2, 200);
   if (!alreadyRunning) {
-    console.log('ℹ️ Server is not running. Starting temporary server process...');
+    console.log('[INFO] Server is not running. Starting temporary server process...');
     serverProcess = spawn('node', ['src/index.js'], {
       cwd: path.resolve(__dirname, 'server'),
       stdio: 'pipe',
@@ -42,24 +42,24 @@ async function testSuite() {
 
     const isReady = await waitForServer(25, 500);
     if (!isReady) {
-      console.error('❌ Failed to start server for automated tests.');
+      console.error('[ERRO] Failed to start server for automated tests.');
       if (serverProcess) serverProcess.kill();
       process.exit(1);
     }
-    console.log('🚀 Server started successfully for testing.\n');
+    console.log('[OK] Server started successfully for testing.\n');
   }
 
   let passed = 0;
   let failed = 0;
 
   async function assert(name, fn) {
-    process.stdout.write(`• ${name}... `);
+    process.stdout.write(`- ${name}... `);
     try {
       await fn();
-      console.log('✅ PASSED');
+      console.log('PASSED');
       passed++;
     } catch (err) {
-      console.log(`❌ FAILED: ${err.message}`);
+      console.log(`FAILED: ${err.message}`);
       failed++;
     }
   }
@@ -227,7 +227,7 @@ async function testSuite() {
     });
 
     console.log('\n----------------------------------------------------');
-    console.log('🔄 Alternando Adapter para MongoDB (Parte 2 - NoSQL)');
+    console.log('Alternando Adapter para MongoDB (Parte 2 - NoSQL)');
     console.log('----------------------------------------------------\n');
 
     // Test 15: Toggle Adapter to MongoDB

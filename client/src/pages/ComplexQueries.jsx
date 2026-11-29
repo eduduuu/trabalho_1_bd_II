@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { 
   Zap, BookOpen, Layers, Building, Database, Filter, 
-  ChevronDown, ChevronUp, Copy, Check, Clock, Table, Sparkles, GitFork,
+  ChevronDown, ChevronUp, Copy, Check, Clock, Table, GitFork,
   Repeat, Trophy, GraduationCap
 } from 'lucide-react';
 import { api } from '../services/api.js';
@@ -35,7 +35,6 @@ export function ComplexQueries() {
       subtitle: 'Traça recursivamente a rede de referências e filtra no SELECT final exclusivamente ciclos fechados',
       icon: Repeat,
       badge: 'Recursão & Ciclos',
-      color: 'from-fuchsia-600 to-pink-500',
     },
     {
       id: 'dataset_framework_ranking',
@@ -43,7 +42,6 @@ export function ComplexQueries() {
       subtitle: 'Ranqueia frameworks no benchmark de cada dataset com HAVING num_citações >= mínimo escolhido',
       icon: Trophy,
       badge: 'DENSE_RANK & HAVING',
-      color: 'from-amber-500 to-yellow-500',
     },
     {
       id: 'institution_researcher_productivity',
@@ -51,7 +49,6 @@ export function ComplexQueries() {
       subtitle: 'Agrupa pesquisadores por instituição, calcula artigos e razão de produtividade com HAVING por área',
       icon: GraduationCap,
       badge: 'GROUP BY & HAVING',
-      color: 'from-emerald-500 to-teal-500',
     },
     {
       id: 'citation_recursive_network',
@@ -59,7 +56,6 @@ export function ComplexQueries() {
       subtitle: 'DENSE_RANK() do artigo de maior impacto no tema e percurso recursivo no grafo de citações até nível 3',
       icon: GitFork,
       badge: 'SQL Avançado & Grafos',
-      color: 'from-violet-500 to-cyan-500',
     },
     {
       id: 'benchmark_ranking',
@@ -67,7 +63,6 @@ export function ComplexQueries() {
       subtitle: 'Junção de 5 tabelas (Benchmark, Implementação, Framework, Algoritmo, Dataset, Ambiente)',
       icon: Zap,
       badge: 'Performance & Throughput',
-      color: 'from-amber-500 to-orange-500',
     },
     {
       id: 'researchers_network',
@@ -75,7 +70,6 @@ export function ComplexQueries() {
       subtitle: 'Junção de 6 tabelas (Publicação, Pesquisador, Pessoa, Instituição, Artigo, Veículo)',
       icon: BookOpen,
       badge: 'Produção Científica',
-      color: 'from-blue-500 to-indigo-500',
     },
     {
       id: 'optimization_matrix',
@@ -83,7 +77,6 @@ export function ComplexQueries() {
       subtitle: 'Junção de 7 tabelas com LEFT JOINs (Framework, Estruturas, Complexidades e Técnicas)',
       icon: Layers,
       badge: 'Engenharia de Sistemas',
-      color: 'from-purple-500 to-pink-500',
     },
     {
       id: 'industry_adoption',
@@ -91,7 +84,6 @@ export function ComplexQueries() {
       subtitle: 'Junção de 6 tabelas relacionando Empresas, Frameworks, Algoritmos e Especialistas',
       icon: Building,
       badge: 'Casos Reais de Mercado',
-      color: 'from-emerald-500 to-teal-500',
     },
     {
       id: 'dataset_hardware_profiling',
@@ -99,7 +91,6 @@ export function ComplexQueries() {
       subtitle: 'Junção de Datasets com especificações de hardware de ambientes e tempos de execução',
       icon: Database,
       badge: 'Escalabilidade',
-      color: 'from-rose-500 to-red-600',
     },
   ];
 
@@ -153,13 +144,13 @@ export function ComplexQueries() {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-xl">
+      <div className="bg-slate-900 p-5 rounded-xl border border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30">
-            <Sparkles className="h-6 w-6" />
+          <div className="p-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+            <Database className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white">Consultas Complexas e Analíticas</h2>
+            <h2 className="text-lg font-bold text-white">Consultas Complexas e Analíticas</h2>
             <p className="text-xs text-slate-400">
               Consultas com junções de múltiplas tabelas, filtros agregados e cálculos em tempo real
             </p>
@@ -167,7 +158,7 @@ export function ComplexQueries() {
         </div>
 
         {/* Preset Selector Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
           {queryPresets.map((preset) => {
             const Icon = preset.icon;
             const isSelected = activeQuery === preset.id;
@@ -175,21 +166,21 @@ export function ComplexQueries() {
               <button
                 key={preset.id}
                 onClick={() => setActiveQuery(preset.id)}
-                className={`text-left p-4 rounded-xl border transition-all ${
+                className={`text-left p-3.5 rounded-lg border transition-colors ${
                   isSelected
-                    ? 'bg-slate-800/90 border-indigo-500 shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-500'
-                    : 'bg-slate-850 bg-slate-900/40 border-slate-800 hover:border-slate-700'
+                    ? 'bg-slate-800 border-blue-500'
+                    : 'bg-slate-900 border-slate-800 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className={`p-2 rounded-lg bg-gradient-to-tr ${preset.color} text-white`}>
+                  <span className="p-1.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
                     {preset.badge}
                   </span>
                 </div>
-                <h3 className="text-xs font-bold text-white leading-tight">{preset.title}</h3>
+                <h3 className="text-xs font-semibold text-white leading-tight">{preset.title}</h3>
                 <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">{preset.subtitle}</p>
               </button>
             );
@@ -482,50 +473,49 @@ export function ComplexQueries() {
                         const rankNum = Number(val);
                         if (rankNum === 1) {
                           formatted = (
-                            <span className="inline-flex items-center gap-1 font-bold text-amber-300 bg-amber-950/50 px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-sm shadow-amber-500/20">
-                              🥇 1º Mais Rápido
+                            <span className="inline-flex items-center text-xs font-semibold text-white bg-slate-800 px-2.5 py-0.5 rounded border border-slate-700">
+                              1º lugar
                             </span>
                           );
                         } else if (rankNum === 2) {
                           formatted = (
-                            <span className="inline-flex items-center gap-1 font-semibold text-slate-200 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-600/40">
-                              🥈 2º Lugar
+                            <span className="inline-flex items-center text-xs text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded border border-slate-700">
+                              2º lugar
                             </span>
                           );
                         } else if (rankNum === 3) {
                           formatted = (
-                            <span className="inline-flex items-center gap-1 font-semibold text-amber-600 bg-amber-950/30 px-2.5 py-0.5 rounded-full border border-amber-800/40">
-                              🥉 3º Lugar
+                            <span className="inline-flex items-center text-xs text-slate-400 bg-slate-800 px-2.5 py-0.5 rounded border border-slate-700">
+                              3º lugar
                             </span>
                           );
                         } else {
-                          formatted = <span className="font-mono text-slate-400">#{val}</span>;
+                          formatted = <span className="font-mono text-slate-400 text-xs">#{val}</span>;
                         }
                       } else if (col === 'tamanho_ciclo') {
                         formatted = (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-fuchsia-950/70 text-fuchsia-300 border border-fuchsia-500/40 ring-1 ring-fuchsia-500/20">
-                            🔄 {val} passos no ciclo
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                            {val} passos
                           </span>
                         );
                       } else if (col === 'caminho_recursao' || col === 'caminho_loop') {
-                        const steps = typeof val === 'string' ? val.split(' ➔ ') : [val];
+                        const rawStr = typeof val === 'string' ? val : String(val);
+                        const steps = rawStr.split(/ -> |\u2794/);
                         formatted = (
                           <div className="flex items-center flex-wrap gap-1 max-w-2xl py-1">
                             {steps.map((step, sIdx) => (
                               <React.Fragment key={sIdx}>
                                 <span className={`text-[11px] px-2 py-0.5 rounded font-mono ${
                                   sIdx === 0 
-                                    ? 'bg-purple-950/80 text-purple-200 border border-purple-700/50 font-semibold'
+                                    ? 'bg-slate-800 text-slate-200 border border-slate-700 font-medium'
                                     : sIdx === steps.length - 1
-                                    ? col === 'caminho_loop'
-                                      ? 'bg-fuchsia-950/80 text-fuchsia-200 border border-fuchsia-700/50 font-bold'
-                                      : 'bg-indigo-950/80 text-indigo-200 border border-indigo-700/50 font-semibold'
-                                    : 'bg-slate-800 text-slate-300 border border-slate-700/50'
+                                    ? 'bg-slate-800 text-slate-200 border border-slate-700 font-medium'
+                                    : 'bg-slate-900 text-slate-400 border border-slate-800'
                                 }`}>
                                   {step}
                                 </span>
                                 {sIdx < steps.length - 1 && (
-                                  <span className="text-slate-500 font-bold text-[10px]">➔</span>
+                                  <span className="text-slate-500 font-mono text-[10px]">{'->'}</span>
                                 )}
                               </React.Fragment>
                             ))}

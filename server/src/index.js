@@ -58,9 +58,9 @@ async function startServer() {
 
     app.listen(PORT, () => {
       console.log(`=================================================`);
-      console.log(`🚀 GraphDB API Server running on http://localhost:${PORT}`);
-      console.log(`📊 Active DB Adapter: ${adapter.getAdapterName()}`);
-      console.log(`🔌 Endpoints:`);
+      console.log(`GraphDB API Server running on http://localhost:${PORT}`);
+      console.log(`Active DB Adapter: ${adapter.getAdapterName()}`);
+      console.log(`Endpoints:`);
       console.log(`   - Status:  GET http://localhost:${PORT}/api/status`);
       console.log(`   - Schema:  GET http://localhost:${PORT}/api/queries/metadata`);
       console.log(`   - CRUD:    GET http://localhost:${PORT}/api/crud/:entity`);
