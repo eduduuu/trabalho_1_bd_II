@@ -65,6 +65,17 @@ async function testSuite() {
   }
 
   try {
+    // Ensure starting adapter is PostgreSQL
+    try {
+      await fetch(`${API_BASE}/status/toggle`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adapter: 'postgres' }),
+      });
+    } catch (e) {
+      // ignore
+    }
+
     // Test 1: Health & Status
     await assert('Status endpoint & Database Adapter health', async () => {
       const res = await fetch(`${API_BASE}/status`);

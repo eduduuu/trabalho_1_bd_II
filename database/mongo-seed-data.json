@@ -1,0 +1,2920 @@
+{
+  "framework": [
+    {
+      "id": 1,
+      "nome": "DGAP",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Dynamic CSR with PM-optimized append-only edge log",
+      "tipo_consumo_grafo": "Memória Persistente",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/DIR-LAB/DGAP"
+    },
+    {
+      "id": 2,
+      "nome": "XPGraph",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "XPLine-friendly model, hierarchical vertex buffer",
+      "tipo_consumo_grafo": "Memória Persistente NUMA",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/rwang067/XPGraph"
+    },
+    {
+      "id": 3,
+      "nome": "GraphOne",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Dual versioning, Edge list and Adjacency list",
+      "tipo_consumo_grafo": "Em Memória / Disco",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/the-data-lab/GraphOne"
+    },
+    {
+      "id": 4,
+      "nome": "Ligra",
+      "tipo_aresta": "Estática",
+      "diagrama": "Shared-memory vertex subset mapping",
+      "tipo_consumo_grafo": "Em Memória",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/jshun/ligra"
+    },
+    {
+      "id": 5,
+      "nome": "GraphChi",
+      "tipo_aresta": "Estática",
+      "diagrama": "Parallel Sliding Windows (PSW)",
+      "tipo_consumo_grafo": "Disco (Out-of-core)",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/GraphChi/graphchi-cpp"
+    },
+    {
+      "id": 6,
+      "nome": "Gemini",
+      "tipo_aresta": "Estática",
+      "diagrama": "Dual-mode edge processing, chunk-based partitioning",
+      "tipo_consumo_grafo": "Distribuído",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/thu-pacman/GeminiGraph"
+    },
+    {
+      "id": 7,
+      "nome": "Galois",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Data-driven parallel loop scheduling",
+      "tipo_consumo_grafo": "Em Memória",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/IntelligentSoftwareSystems/Galois"
+    },
+    {
+      "id": 8,
+      "nome": "Gunrock",
+      "tipo_aresta": "Estática",
+      "diagrama": "Bulk-synchronous data-centric GPU frontier",
+      "tipo_consumo_grafo": "GPU VRAM",
+      "linguagem": "CUDA/C++",
+      "link_documentacao": "https://github.com/gunrock/gunrock"
+    },
+    {
+      "id": 9,
+      "nome": "PowerGraph",
+      "tipo_aresta": "Estática",
+      "diagrama": "Gather-Apply-Scatter (GAS) model",
+      "tipo_consumo_grafo": "Distribuído",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/dato-code/PowerGraph"
+    },
+    {
+      "id": 10,
+      "nome": "GraphMat",
+      "tipo_aresta": "Estática",
+      "diagrama": "Graph algorithms mapped to sparse matrix operations",
+      "tipo_consumo_grafo": "Em Memória",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/IntelLabs/GraphMat"
+    },
+    {
+      "id": 11,
+      "nome": "Pregel",
+      "tipo_aresta": "Estática",
+      "diagrama": "Bulk Synchronous Parallel (BSP) message passing",
+      "tipo_consumo_grafo": "Distribuído",
+      "linguagem": "C++",
+      "link_documentacao": "https://kowshik.github.io/JPregel/"
+    },
+    {
+      "id": 12,
+      "nome": "GraphX",
+      "tipo_aresta": "Estática",
+      "diagrama": "Resilient Distributed Graph (RDG) on Spark",
+      "tipo_consumo_grafo": "Distribuído",
+      "linguagem": "Scala",
+      "link_documentacao": "https://spark.apache.org/graphx/"
+    },
+    {
+      "id": 13,
+      "nome": "cuGraph",
+      "tipo_aresta": "Estática",
+      "diagrama": "RAPIDS GPU Accelerated Graph Framework",
+      "tipo_consumo_grafo": "GPU VRAM",
+      "linguagem": "CUDA/Python/C++",
+      "link_documentacao": "https://github.com/rapidsai/cugraph"
+    },
+    {
+      "id": 14,
+      "nome": "FlashGraph",
+      "tipo_aresta": "Estática",
+      "diagrama": "Semi-external memory with fast NVMe array",
+      "tipo_consumo_grafo": "Array SSD NVMe",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/FlashGraph/FlashGraph"
+    },
+    {
+      "id": 15,
+      "nome": "GraphScope",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Unified multi-engine distributed graph computing",
+      "tipo_consumo_grafo": "Distribuído",
+      "linguagem": "C++/Python",
+      "link_documentacao": "https://graphscope.io/"
+    },
+    {
+      "id": 16,
+      "nome": "Neo4j",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Index-Free Adjacency Property Graph Engine",
+      "tipo_consumo_grafo": "Disco / Memória",
+      "linguagem": "Java",
+      "link_documentacao": "https://neo4j.com/docs/"
+    },
+    {
+      "id": 17,
+      "nome": "TigerGraph",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Native Parallel Graph (NPG) engine",
+      "tipo_consumo_grafo": "Distribuído / Memória",
+      "linguagem": "C++",
+      "link_documentacao": "https://docs.tigergraph.com/"
+    },
+    {
+      "id": 18,
+      "nome": "GraphLab",
+      "tipo_aresta": "Dinâmica",
+      "diagrama": "Asynchronous shared memory graph model",
+      "tipo_consumo_grafo": "Distribuído",
+      "linguagem": "C++",
+      "link_documentacao": "https://github.com/graphlab-code/graphlab"
+    },
+    {
+      "id": 19,
+      "nome": "testando",
+      "tipo_aresta": "teste",
+      "diagrama": "teste",
+      "tipo_consumo_grafo": "teste",
+      "linguagem": "teste",
+      "link_documentacao": "teste"
+    }
+  ],
+  "artigo": [
+    {
+      "id": 1,
+      "doi": "10.1145/DGAP2024",
+      "data_publicacao": "2024-03-05",
+      "titulo": "DGAP: Efficient Dynamic Graph Analysis on Persistent Memory",
+      "num_citacoes": 48
+    },
+    {
+      "id": 2,
+      "doi": "10.1109/MICRO56248.2022.00091",
+      "data_publicacao": "2022-10-01",
+      "titulo": "XPGraph: XPline-Friendly Persistent Memory Graph Stores",
+      "num_citacoes": 112
+    },
+    {
+      "id": 3,
+      "doi": "10.5555/FAST19.227800",
+      "data_publicacao": "2019-02-25",
+      "titulo": "GraphOne: A Data Store for Real-time Analytics on Evolving Graphs",
+      "num_citacoes": 345
+    },
+    {
+      "id": 4,
+      "doi": "10.1145/2442516.2442530",
+      "data_publicacao": "2013-02-23",
+      "titulo": "Ligra: A Lightweight Graph Processing Framework for Shared Memory",
+      "num_citacoes": 1580
+    },
+    {
+      "id": 5,
+      "doi": "10.5555/2387880.2387884",
+      "data_publicacao": "2012-10-08",
+      "titulo": "GraphChi: Large-Scale Graph Computation on Just a PC",
+      "num_citacoes": 2310
+    },
+    {
+      "id": 6,
+      "doi": "10.5555/3026877.3026883",
+      "data_publicacao": "2016-11-02",
+      "titulo": "Gemini: A Computation-Centric Distributed Graph Processing System",
+      "num_citacoes": 940
+    },
+    {
+      "id": 7,
+      "doi": "10.1145/2503210.2503214",
+      "data_publicacao": "2013-10-22",
+      "titulo": "The Galois System for Graph Processing",
+      "num_citacoes": 780
+    },
+    {
+      "id": 8,
+      "doi": "10.1145/2851141.2851145",
+      "data_publicacao": "2016-03-12",
+      "titulo": "Gunrock: A High-Performance Graph Processing Library on the GPU",
+      "num_citacoes": 710
+    },
+    {
+      "id": 9,
+      "doi": "10.5555/2387880.2387882",
+      "data_publicacao": "2012-10-08",
+      "titulo": "PowerGraph: Distributed Graph-Parallel Computation",
+      "num_citacoes": 3120
+    },
+    {
+      "id": 10,
+      "doi": "10.14778/2824032.2824033",
+      "data_publicacao": "2015-08-01",
+      "titulo": "GraphMat: High performance graph analytics made productive",
+      "num_citacoes": 465
+    },
+    {
+      "id": 11,
+      "doi": "10.1145/1807167.1807184",
+      "data_publicacao": "2010-06-06",
+      "titulo": "Pregel: A System for Large-Scale Graph Processing",
+      "num_citacoes": 4890
+    },
+    {
+      "id": 12,
+      "doi": "10.5555/2685048.2685096",
+      "data_publicacao": "2014-10-06",
+      "titulo": "GraphX: Graph Processing in a Distributed Dataflow Framework",
+      "num_citacoes": 1850
+    },
+    {
+      "id": 13,
+      "doi": "10.1145/3318464.3389731",
+      "data_publicacao": "2020-06-14",
+      "titulo": "GraphScope: A One-Stop Large-Scale Graph Computing System",
+      "num_citacoes": 220
+    },
+    {
+      "id": 14,
+      "doi": "10.14778/2732951.2732958",
+      "data_publicacao": "2015-02-01",
+      "titulo": "FlashGraph: Processing Billions-Scale Graphs with SSD Arrays",
+      "num_citacoes": 315
+    },
+    {
+      "id": 15,
+      "doi": "10.1109/TKDE.2016.2574312",
+      "data_publicacao": "2016-05-30",
+      "titulo": "Parallel Community Detection in Complex Networks Using Louvain",
+      "num_citacoes": 590
+    },
+    {
+      "id": 16,
+      "doi": "10.1145/2535771.2535785",
+      "data_publicacao": "2014-04-13",
+      "titulo": "CuSha: Vertex-Centric Graph Processing on GPUs",
+      "num_citacoes": 380
+    },
+    {
+      "id": 17,
+      "doi": "10.1145/3087801.3087809",
+      "data_publicacao": "2017-06-23",
+      "titulo": "GraphGrind: Addressing NUMA Bottlenecks in Graph Analytics",
+      "num_citacoes": 165
+    },
+    {
+      "id": 18,
+      "doi": "10.1145/3282894.3282897",
+      "data_publicacao": "2019-01-15",
+      "titulo": "Triton: Scalable Dynamic Graph Processing on Persistent Memory",
+      "num_citacoes": 130
+    },
+    {
+      "id": 19,
+      "doi": "10.1145/3542929.3563470",
+      "data_publicacao": "2022-11-13",
+      "titulo": "cuGraph: Accelerating Graph Analytics at Scale with GPUs",
+      "num_citacoes": 275
+    },
+    {
+      "id": 20,
+      "doi": "10.1145/2049662.2049663",
+      "data_publicacao": "2011-10-23",
+      "titulo": "GraphLab: A New Framework For Parallel Machine Learning on Graphs",
+      "num_citacoes": 2420
+    },
+    {
+      "id": 21,
+      "doi": "10.1007/s10586-021-03482-1",
+      "data_publicacao": "2021-11-20",
+      "titulo": "Benchmarking Shared-Memory Graph Processing in Modern Multi-core CPUs",
+      "num_citacoes": 85
+    },
+    {
+      "id": 22,
+      "doi": "10.1109/SBAC-PAD.2023.00015",
+      "data_publicacao": "2023-10-18",
+      "titulo": "High-Performance Graph Partitioning on NUMA Architectures",
+      "num_citacoes": 35
+    },
+    {
+      "id": 23,
+      "doi": "10.5753/jidm.2022.2541",
+      "data_publicacao": "2022-08-12",
+      "titulo": "Evaluating Large Scale Graph Databases: Neo4j vs Distributed Stores",
+      "num_citacoes": 62
+    },
+    {
+      "id": 24,
+      "doi": "10.1145/3448016.3457312",
+      "data_publicacao": "2021-06-20",
+      "titulo": "A Comprehensive Survey on Dynamic Graph Processing Systems",
+      "num_citacoes": 410
+    },
+    {
+      "id": 25,
+      "doi": "10.1109/SC.2020.00034",
+      "data_publicacao": "2020-11-09",
+      "titulo": "Scalable GPU-Accelerated Betweenness Centrality on Heterogeneous Clusters",
+      "num_citacoes": 195
+    }
+  ],
+  "ambiente_de_execucao": [
+    {
+      "id": 1,
+      "nome": "Servidor Optane A",
+      "sistema_operacional": "Ubuntu 20.04",
+      "memoria_ram": 128,
+      "memoria_secundaria": 1024,
+      "processador": "Intel Xeon Gold 5218",
+      "gpu": null,
+      "qtd_nucleos": 32,
+      "nos_numa": 2,
+      "instituicao_id": 1
+    },
+    {
+      "id": 2,
+      "nome": "Cluster NUMA PMEM",
+      "sistema_operacional": "CentOS 8",
+      "memoria_ram": 256,
+      "memoria_secundaria": 2048,
+      "processador": "Intel Xeon Platinum 8260",
+      "gpu": null,
+      "qtd_nucleos": 48,
+      "nos_numa": 4,
+      "instituicao_id": 2
+    },
+    {
+      "id": 3,
+      "nome": "Servidor de Banco de Dados",
+      "sistema_operacional": "Ubuntu 18.04",
+      "memoria_ram": 512,
+      "memoria_secundaria": 4096,
+      "processador": "Intel Xeon E5",
+      "gpu": null,
+      "qtd_nucleos": 64,
+      "nos_numa": 4,
+      "instituicao_id": 3
+    },
+    {
+      "id": 4,
+      "nome": "AWS EC2 r5.24xlarge",
+      "sistema_operacional": "Amazon Linux 2",
+      "memoria_ram": 768,
+      "memoria_secundaria": 5000,
+      "processador": "Intel Xeon Platinum 8000",
+      "gpu": null,
+      "qtd_nucleos": 96,
+      "nos_numa": 4,
+      "instituicao_id": 5
+    },
+    {
+      "id": 5,
+      "nome": "Servidor GPU Nvidia A100",
+      "sistema_operacional": "Ubuntu 20.04",
+      "memoria_ram": 256,
+      "memoria_secundaria": 2000,
+      "processador": "AMD EPYC 7742",
+      "gpu": "Nvidia A100 80GB",
+      "qtd_nucleos": 64,
+      "nos_numa": 2,
+      "instituicao_id": 9
+    },
+    {
+      "id": 6,
+      "nome": "Desktop Commodity PC",
+      "sistema_operacional": "Windows 10",
+      "memoria_ram": 16,
+      "memoria_secundaria": 512,
+      "processador": "Intel Core i7-4790K",
+      "gpu": null,
+      "qtd_nucleos": 4,
+      "nos_numa": 1,
+      "instituicao_id": 6
+    },
+    {
+      "id": 7,
+      "nome": "Cluster Distribuído Tianhe",
+      "sistema_operacional": "Kylin Linux",
+      "memoria_ram": 1024,
+      "memoria_secundaria": 10000,
+      "processador": "Intel Xeon E5-2692",
+      "gpu": null,
+      "qtd_nucleos": 256,
+      "nos_numa": 16,
+      "instituicao_id": 7
+    },
+    {
+      "id": 8,
+      "nome": "Estação de Pesquisa Ryzen",
+      "sistema_operacional": "Ubuntu 22.04",
+      "memoria_ram": 64,
+      "memoria_secundaria": 1000,
+      "processador": "AMD Ryzen 9 5950X",
+      "gpu": null,
+      "qtd_nucleos": 16,
+      "nos_numa": 1,
+      "instituicao_id": 8
+    },
+    {
+      "id": 9,
+      "nome": "Servidor Microsoft Azure",
+      "sistema_operacional": "Windows Server 2019",
+      "memoria_ram": 512,
+      "memoria_secundaria": 8000,
+      "processador": "Intel Xeon Platinum 8168",
+      "gpu": null,
+      "qtd_nucleos": 128,
+      "nos_numa": 4,
+      "instituicao_id": 10
+    },
+    {
+      "id": 10,
+      "nome": "Supercomputador Nvidia DGX H100",
+      "sistema_operacional": "Ubuntu 22.04",
+      "memoria_ram": 2048,
+      "memoria_secundaria": 30000,
+      "processador": "Intel Xeon Platinum 8480+",
+      "gpu": "8x Nvidia H100 SXM5",
+      "qtd_nucleos": 112,
+      "nos_numa": 4,
+      "instituicao_id": 20
+    },
+    {
+      "id": 11,
+      "nome": "Cluster Slurm Euler",
+      "sistema_operacional": "Rocky Linux 9",
+      "memoria_ram": 1536,
+      "memoria_secundaria": 25000,
+      "processador": "AMD EPYC 9654",
+      "gpu": "4x Nvidia A100",
+      "qtd_nucleos": 192,
+      "nos_numa": 4,
+      "instituicao_id": 12
+    },
+    {
+      "id": 12,
+      "nome": "Cluster Google Borg Node",
+      "sistema_operacional": "Debian Custom",
+      "memoria_ram": 512,
+      "memoria_secundaria": 12000,
+      "processador": "Intel Xeon Scalable 3rd Gen",
+      "gpu": "Google TPU v4",
+      "qtd_nucleos": 64,
+      "nos_numa": 2,
+      "instituicao_id": 13
+    },
+    {
+      "id": 13,
+      "nome": "Cluster UNESP HPC Lab",
+      "sistema_operacional": "Ubuntu 22.04 LTS",
+      "memoria_ram": 128,
+      "memoria_secundaria": 4000,
+      "processador": "AMD EPYC 7502P",
+      "gpu": "Nvidia RTX 4090",
+      "qtd_nucleos": 32,
+      "nos_numa": 1,
+      "instituicao_id": 16
+    },
+    {
+      "id": 14,
+      "nome": "Servidor USP LNCC Node",
+      "sistema_operacional": "CentOS Stream 9",
+      "memoria_ram": 256,
+      "memoria_secundaria": 8000,
+      "processador": "Intel Xeon Gold 6330",
+      "gpu": "Nvidia V100",
+      "qtd_nucleos": 56,
+      "nos_numa": 2,
+      "instituicao_id": 17
+    },
+    {
+      "id": 15,
+      "nome": "Cluster UNICAMP Grid",
+      "sistema_operacional": "Ubuntu 20.04",
+      "memoria_ram": 192,
+      "memoria_secundaria": 6000,
+      "processador": "AMD EPYC 7452",
+      "gpu": null,
+      "qtd_nucleos": 64,
+      "nos_numa": 2,
+      "instituicao_id": 18
+    }
+  ],
+  "pesquisador": [
+    {
+      "id": 1,
+      "orcid": "0000-0001-1111-1111",
+      "area_pesquisa": "Memória Persistente",
+      "pessoa_id": 1,
+      "instituicao_id": 1
+    },
+    {
+      "id": 2,
+      "orcid": "0000-0002-2222-2222",
+      "area_pesquisa": "Sistemas de Armazenamento",
+      "pessoa_id": 2,
+      "instituicao_id": 1
+    },
+    {
+      "id": 3,
+      "orcid": "0000-0003-3333-3333",
+      "area_pesquisa": "Processamento de Grafos",
+      "pessoa_id": 3,
+      "instituicao_id": 2
+    },
+    {
+      "id": 4,
+      "orcid": "0000-0004-4444-4444",
+      "area_pesquisa": "Sistemas Distribuídos",
+      "pessoa_id": 4,
+      "instituicao_id": 3
+    },
+    {
+      "id": 5,
+      "orcid": "0000-0005-5555-5555",
+      "area_pesquisa": "Arquitetura de Computadores",
+      "pessoa_id": 5,
+      "instituicao_id": 3
+    },
+    {
+      "id": 6,
+      "orcid": "0000-0006-6666-6666",
+      "area_pesquisa": "Grafos em Memória Compartilhada",
+      "pessoa_id": 6,
+      "instituicao_id": 5
+    },
+    {
+      "id": 7,
+      "orcid": "0000-0007-7777-7777",
+      "area_pesquisa": "Grafos em Disco",
+      "pessoa_id": 7,
+      "instituicao_id": 6
+    },
+    {
+      "id": 8,
+      "orcid": "0000-0008-8888-8888",
+      "area_pesquisa": "Computação Distribuída",
+      "pessoa_id": 8,
+      "instituicao_id": 7
+    },
+    {
+      "id": 9,
+      "orcid": "0000-0009-9999-9999",
+      "area_pesquisa": "Compiladores Paralelos",
+      "pessoa_id": 9,
+      "instituicao_id": 8
+    },
+    {
+      "id": 10,
+      "orcid": "0000-0010-1010-1010",
+      "area_pesquisa": "GPU Graph Analytics",
+      "pessoa_id": 10,
+      "instituicao_id": 9
+    },
+    {
+      "id": 11,
+      "orcid": "0000-0012-1212-1212",
+      "area_pesquisa": "Processamento Massivo de Dados",
+      "pessoa_id": 11,
+      "instituicao_id": 11
+    },
+    {
+      "id": 12,
+      "orcid": "0000-0013-1313-1313",
+      "area_pesquisa": "Sistemas de Aprendizado de Máquina",
+      "pessoa_id": 12,
+      "instituicao_id": 11
+    },
+    {
+      "id": 13,
+      "orcid": "0000-0014-1414-1414",
+      "area_pesquisa": "Grafos e Machine Learning",
+      "pessoa_id": 13,
+      "instituicao_id": 4
+    },
+    {
+      "id": 14,
+      "orcid": "0000-0015-1515-1515",
+      "area_pesquisa": "Modelos Pregel / BSP",
+      "pessoa_id": 14,
+      "instituicao_id": 13
+    },
+    {
+      "id": 15,
+      "orcid": "0000-0016-1616-1616",
+      "area_pesquisa": "Álgebra Linear Esparsa",
+      "pessoa_id": 15,
+      "instituicao_id": 14
+    },
+    {
+      "id": 16,
+      "orcid": "0000-0017-1717-1717",
+      "area_pesquisa": "Teoria da Computação",
+      "pessoa_id": 16,
+      "instituicao_id": 15
+    },
+    {
+      "id": 17,
+      "orcid": "0000-0018-1818-1818",
+      "area_pesquisa": "Arquitetura de GPUs",
+      "pessoa_id": 17,
+      "instituicao_id": 9
+    },
+    {
+      "id": 18,
+      "orcid": "0000-0019-1919-1919",
+      "area_pesquisa": "Sistemas Seguros",
+      "pessoa_id": 18,
+      "instituicao_id": 6
+    },
+    {
+      "id": 19,
+      "orcid": "0000-0020-2020-2020",
+      "area_pesquisa": "Redes e Supercomputação",
+      "pessoa_id": 19,
+      "instituicao_id": 12
+    },
+    {
+      "id": 20,
+      "orcid": "0000-0021-2121-2121",
+      "area_pesquisa": "Bancos de Dados Analíticos",
+      "pessoa_id": 20,
+      "instituicao_id": 5
+    },
+    {
+      "id": 21,
+      "orcid": "0000-0024-2424-2424",
+      "area_pesquisa": "Mineração de Redes Complexas",
+      "pessoa_id": 22,
+      "instituicao_id": 4
+    },
+    {
+      "id": 22,
+      "orcid": "0000-0025-2525-2525",
+      "area_pesquisa": "Bancos de Dados e Otimização",
+      "pessoa_id": 23,
+      "instituicao_id": 16
+    },
+    {
+      "id": 23,
+      "orcid": "0000-0026-2626-2626",
+      "area_pesquisa": "Engenharia de Software",
+      "pessoa_id": 24,
+      "instituicao_id": 16
+    },
+    {
+      "id": 24,
+      "orcid": "0000-0027-2727-2727",
+      "area_pesquisa": "Estruturas de Dados Avançadas",
+      "pessoa_id": 25,
+      "instituicao_id": 16
+    },
+    {
+      "id": 25,
+      "orcid": "0000-0028-2828-2828",
+      "area_pesquisa": "Processamento Paralelo",
+      "pessoa_id": 26,
+      "instituicao_id": 16
+    },
+    {
+      "id": 26,
+      "orcid": "0000-0029-2929-2929",
+      "area_pesquisa": "Algoritmos e Grafos",
+      "pessoa_id": 27,
+      "instituicao_id": 17
+    },
+    {
+      "id": 27,
+      "orcid": "0000-0030-3030-3030",
+      "area_pesquisa": "Big Data Analytics",
+      "pessoa_id": 28,
+      "instituicao_id": 17
+    },
+    {
+      "id": 28,
+      "orcid": "0000-0031-3131-3131",
+      "area_pesquisa": "Mineração de Grafos",
+      "pessoa_id": 29,
+      "instituicao_id": 17
+    },
+    {
+      "id": 29,
+      "orcid": "0000-0032-3232-3232",
+      "area_pesquisa": "Sistemas Embarcados e Paralelos",
+      "pessoa_id": 30,
+      "instituicao_id": 18
+    },
+    {
+      "id": 30,
+      "orcid": "0000-0033-3333-3333",
+      "area_pesquisa": "Inteligência Artificial em Grafos",
+      "pessoa_id": 31,
+      "instituicao_id": 18
+    }
+  ],
+  "algoritmo": [
+    {
+      "id": 1,
+      "nome": "PageRank",
+      "data_criacao": "1998-01-01",
+      "pseudocodigo": "v.rank = 0.15 + 0.85 * sum(u.rank / u.out_degree) for u in v.in_edges"
+    },
+    {
+      "id": 2,
+      "nome": "BFS",
+      "data_criacao": "1959-01-01",
+      "pseudocodigo": "Queue q; q.push(root); while(!q.empty()){ v=q.pop(); for(u in v.neighbors) if(!visited[u]) q.push(u); }"
+    },
+    {
+      "id": 3,
+      "nome": "SSSP",
+      "data_criacao": "1956-01-01",
+      "pseudocodigo": "dist[v] = min(dist[v], dist[u] + weight(u,v)) via relaxation loop"
+    },
+    {
+      "id": 4,
+      "nome": "WCC",
+      "data_criacao": "1972-01-01",
+      "pseudocodigo": "Propagate min component ID to all neighbors iteratively until convergence"
+    },
+    {
+      "id": 5,
+      "nome": "Triangle Counting",
+      "data_criacao": "1978-01-01",
+      "pseudocodigo": "For each edge(u,v), count intersection of u.neighbors and v.neighbors"
+    },
+    {
+      "id": 6,
+      "nome": "K-Core",
+      "data_criacao": "1983-01-01",
+      "pseudocodigo": "Iteratively remove vertices with degree < K until fixed point"
+    },
+    {
+      "id": 7,
+      "nome": "Betweenness Centrality",
+      "data_criacao": "2001-01-01",
+      "pseudocodigo": "Brandes algorithm: compute shortest paths DAG, then accumulate pair dependencies"
+    },
+    {
+      "id": 8,
+      "nome": "DFS",
+      "data_criacao": "1959-01-01",
+      "pseudocodigo": "Recursive traversal of unvisited neighbor nodes with back-tracking"
+    },
+    {
+      "id": 9,
+      "nome": "Label Propagation",
+      "data_criacao": "2007-01-01",
+      "pseudocodigo": "v.label = most_frequent(neighbors.labels) until stability"
+    },
+    {
+      "id": 10,
+      "nome": "Bellman-Ford",
+      "data_criacao": "1958-01-01",
+      "pseudocodigo": "Relax all edges |V|-1 times for SSSP handling negative weights"
+    },
+    {
+      "id": 11,
+      "nome": "Louvain Community",
+      "data_criacao": "2008-01-01",
+      "pseudocodigo": "Optimize modularity locally, contract network into super-nodes, repeat hierarchically"
+    },
+    {
+      "id": 12,
+      "nome": "Tarjan SCC",
+      "data_criacao": "1972-01-01",
+      "pseudocodigo": "DFS with stack and lowlink values to find strongly connected components in linear time"
+    },
+    {
+      "id": 13,
+      "nome": "HITS",
+      "data_criacao": "1999-01-01",
+      "pseudocodigo": "Iteratively compute Hub and Authority scores via matrix transposition multiplication"
+    },
+    {
+      "id": 14,
+      "nome": "Dijkstra",
+      "data_criacao": "1959-01-01",
+      "pseudocodigo": "Priority queue greedy exploration of closest unvisited vertices"
+    },
+    {
+      "id": 15,
+      "nome": "A* Search",
+      "data_criacao": "1968-01-01",
+      "pseudocodigo": "f(n) = g(n) + h(n) guided shortest path exploration with heuristic function"
+    },
+    {
+      "id": 16,
+      "nome": "Kruskal MST",
+      "data_criacao": "1956-01-01",
+      "pseudocodigo": "Sort edges by weight, union disjoint sets without creating cycles"
+    },
+    {
+      "id": 17,
+      "nome": "Jaccard Similarity",
+      "data_criacao": "1901-01-01",
+      "pseudocodigo": "J(A, B) = |neighbors(A) INTERSECT neighbors(B)| / |neighbors(A) UNION neighbors(B)|"
+    },
+    {
+      "id": 18,
+      "nome": "Max-Flow Min-Cut",
+      "data_criacao": "1956-01-01",
+      "pseudocodigo": "Ford-Fulkerson augment paths in residual graph until no path from source to sink"
+    }
+  ],
+  "utilizacao_aplicacao": [
+    {
+      "pessoa_id": 6,
+      "aplicacao_id": 1
+    },
+    {
+      "pessoa_id": 3,
+      "aplicacao_id": 7
+    },
+    {
+      "pessoa_id": 4,
+      "aplicacao_id": 3
+    },
+    {
+      "pessoa_id": 10,
+      "aplicacao_id": 4
+    },
+    {
+      "pessoa_id": 1,
+      "aplicacao_id": 2
+    },
+    {
+      "pessoa_id": 11,
+      "aplicacao_id": 10
+    },
+    {
+      "pessoa_id": 17,
+      "aplicacao_id": 8
+    },
+    {
+      "pessoa_id": 23,
+      "aplicacao_id": 15
+    },
+    {
+      "pessoa_id": 27,
+      "aplicacao_id": 14
+    }
+  ],
+  "avaliacao_dataset": [
+    {
+      "dataset_id": 1,
+      "artigo_id": 1
+    },
+    {
+      "dataset_id": 2,
+      "artigo_id": 2
+    },
+    {
+      "dataset_id": 3,
+      "artigo_id": 3
+    },
+    {
+      "dataset_id": 6,
+      "artigo_id": 4
+    },
+    {
+      "dataset_id": 9,
+      "artigo_id": 8
+    },
+    {
+      "dataset_id": 5,
+      "artigo_id": 2
+    },
+    {
+      "dataset_id": 11,
+      "artigo_id": 11
+    },
+    {
+      "dataset_id": 1,
+      "artigo_id": 12
+    },
+    {
+      "dataset_id": 3,
+      "artigo_id": 19
+    },
+    {
+      "dataset_id": 2,
+      "artigo_id": 19
+    },
+    {
+      "dataset_id": 16,
+      "artigo_id": 22
+    },
+    {
+      "dataset_id": 17,
+      "artigo_id": 23
+    }
+  ],
+  "aplicacao": [
+    {
+      "id": 1,
+      "area": "Redes Sociais",
+      "empresa": "Meta / Facebook",
+      "problema_resolvido": "Recomendação de Amigos e Feed de Notícias (Mutual Friends)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 2,
+      "area": "E-commerce",
+      "empresa": "Amazon",
+      "problema_resolvido": "Recomendação de Produtos Baseada em Co-Compras (K-Core)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 3,
+      "area": "Segurança Financeira",
+      "empresa": "Stripe",
+      "problema_resolvido": "Detecção de Fraude em Cartões e Grafos de Transações",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 4,
+      "area": "Transporte e Mobilidade",
+      "empresa": "Google",
+      "problema_resolvido": "Otimização de Rotas e Tráfego em Tempo Real (SSSP)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 5,
+      "area": "Bioinformática",
+      "empresa": "Broad Institute",
+      "problema_resolvido": "Montagem de Genoma e Análise de Proteínas (Grafos de Bruijn)",
+      "licenca": "Open Source"
+    },
+    {
+      "id": 6,
+      "area": "Telecomunicações",
+      "empresa": "AT&T",
+      "problema_resolvido": "Detecção de Gargalos e Análise de Falhas em Rede (WCC)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 7,
+      "area": "Mecanismo de Busca",
+      "empresa": "Google",
+      "problema_resolvido": "Ranqueamento Global de Hiperlinks (PageRank)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 8,
+      "area": "Criptomoedas",
+      "empresa": "Chainalysis",
+      "problema_resolvido": "Rastreamento de Lavagem de Dinheiro em Blockchain",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 9,
+      "area": "Logística Global",
+      "empresa": "FedEx",
+      "problema_resolvido": "Otimização da Cadeia de Suprimentos Multimodal",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 10,
+      "area": "Streaming de Vídeo",
+      "empresa": "Netflix",
+      "problema_resolvido": "Sistemas de Recomendação e Clusterização de Preferências",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 11,
+      "area": "Cibersegurança",
+      "empresa": "CrowdStrike",
+      "problema_resolvido": "Análise de Movimentação Lateral de Malwares na Rede",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 12,
+      "area": "Redes Profissionais",
+      "empresa": "LinkedIn",
+      "problema_resolvido": "Cálculo de Conexões de 2º e 3º Graus (BFS Distribuído)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 13,
+      "area": "Saúde e Farmacologia",
+      "empresa": "Pfizer",
+      "problema_resolvido": "Identificação de Interações Medicamentosas (HITS)",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 14,
+      "area": "Smart Cities",
+      "empresa": "Siemens",
+      "problema_resolvido": "Simulação e Balanceamento de Redes Elétricas Inteligentes",
+      "licenca": "Proprietária"
+    },
+    {
+      "id": 15,
+      "area": "AgroTech",
+      "empresa": "Embrapa",
+      "problema_resolvido": "Mapeamento de Dispersão de Pragas Agrícolas por Vento",
+      "licenca": "Open Source"
+    }
+  ],
+  "tecnica_de_otimizacao": [
+    {
+      "id": 1,
+      "nome": "Direction-Optimizing BFS",
+      "metodo": "Heurística de Fronteira",
+      "complexidade": "O(V+E)",
+      "pseudocodigo": "If frontier > threshold, traverse in-edges instead of out-edges"
+    },
+    {
+      "id": 2,
+      "nome": "Parallel Sliding Windows",
+      "metodo": "Particionamento em Disco",
+      "complexidade": "O(E)",
+      "pseudocodigo": "Load graph intervals, compute, write back sequentially"
+    },
+    {
+      "id": 3,
+      "nome": "Dual-Versioning",
+      "metodo": "Controle de Concorrência",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Maintain static read-only view and dynamic append-only view"
+    },
+    {
+      "id": 4,
+      "nome": "Vertex-Cut Partitioning",
+      "metodo": "Distribuição de Grafo",
+      "complexidade": "O(V log V)",
+      "pseudocodigo": "Split high-degree vertices across machines to balance load"
+    },
+    {
+      "id": 5,
+      "nome": "NUMA-Aware Allocation",
+      "metodo": "Localidade de Memória",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Allocate vertex data on the local memory node of the computing thread"
+    },
+    {
+      "id": 6,
+      "nome": "Work-Stealing",
+      "metodo": "Balanceamento de Carga",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Idle threads steal tasks from the queues of busy threads"
+    },
+    {
+      "id": 7,
+      "nome": "Cache Blocking",
+      "metodo": "Localidade de Cache",
+      "complexidade": "O(V)",
+      "pseudocodigo": "Process graph in chunks that fit into CPU L3 cache"
+    },
+    {
+      "id": 8,
+      "nome": "Prefetching de Arestas",
+      "metodo": "Ocultação de Latência",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Issue __builtin_prefetch for the next vertex edge list"
+    },
+    {
+      "id": 9,
+      "nome": "Lock-Free Updates",
+      "metodo": "Sincronização",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Use Compare-And-Swap (CAS) instead of mutex locks"
+    },
+    {
+      "id": 10,
+      "nome": "SIMD Vectorization",
+      "metodo": "Paralelismo de Dados",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Process multiple edges simultaneously using AVX-512 instructions"
+    },
+    {
+      "id": 11,
+      "nome": "Delta-Stepping SSSP",
+      "metodo": "Escalonamento Paralelo",
+      "complexidade": "O(V+E)",
+      "pseudocodigo": "Divide Dijkstra into buckets of width Delta and relax concurrently"
+    },
+    {
+      "id": 12,
+      "nome": "Warp-Level Cooperative GPU",
+      "metodo": "Paralelismo Massivo GPU",
+      "complexidade": "O(1)",
+      "pseudocodigo": "Distribute vertex adjacency lists across GPU threads within warps"
+    },
+    {
+      "id": 13,
+      "nome": "Asynchronous Engine",
+      "metodo": "Convergência Rápida",
+      "complexidade": "O(E)",
+      "pseudocodigo": "Update neighbor states immediately without waiting for global barrier"
+    }
+  ],
+  "dataset": [
+    {
+      "id": 1,
+      "nome": "soc-LiveJournal",
+      "versao": "1.0",
+      "area": "Social Network",
+      "tamanho_arquivo": 1048576000,
+      "qtd_arestas": 68993773,
+      "qtd_vertices": 4847571,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 2,
+      "nome": "com-Friendster",
+      "versao": "1.0",
+      "area": "Social Network",
+      "tamanho_arquivo": 30000000000,
+      "qtd_arestas": 1806067135,
+      "qtd_vertices": 65608366,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 3,
+      "nome": "twitter-2010",
+      "versao": "2010",
+      "area": "Social Network",
+      "tamanho_arquivo": 15000000000,
+      "qtd_arestas": 1468365182,
+      "qtd_vertices": 41652230,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 4,
+      "nome": "Kron21",
+      "versao": "Graph500",
+      "area": "Synthetic",
+      "tamanho_arquivo": 5000000000,
+      "qtd_arestas": 104857600,
+      "qtd_vertices": 2097152,
+      "direcionado": false,
+      "valorado": false,
+      "instituicao_id": 2
+    },
+    {
+      "id": 5,
+      "nome": "Kron30",
+      "versao": "Graph500",
+      "area": "Synthetic",
+      "tamanho_arquivo": 50000000000,
+      "qtd_arestas": 1000000000,
+      "qtd_vertices": 10000000,
+      "direcionado": false,
+      "valorado": false,
+      "instituicao_id": 2
+    },
+    {
+      "id": 6,
+      "nome": "com-Orkut",
+      "versao": "1.0",
+      "area": "Social Network",
+      "tamanho_arquivo": 3500000000,
+      "qtd_arestas": 117185083,
+      "qtd_vertices": 3072441,
+      "direcionado": false,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 7,
+      "nome": "web-UK2007",
+      "versao": "2007",
+      "area": "Web Graph",
+      "tamanho_arquivo": 4000000000,
+      "qtd_arestas": 3738733648,
+      "qtd_vertices": 105896555,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 10
+    },
+    {
+      "id": 8,
+      "nome": "roadNet-CA",
+      "versao": "1.0",
+      "area": "Road Network",
+      "tamanho_arquivo": 500000000,
+      "qtd_arestas": 5533214,
+      "qtd_vertices": 1965206,
+      "direcionado": false,
+      "valorado": true,
+      "instituicao_id": 4
+    },
+    {
+      "id": 9,
+      "nome": "USA-Road-Full",
+      "versao": "1.0",
+      "area": "Road Network",
+      "tamanho_arquivo": 2200000000,
+      "qtd_arestas": 57708624,
+      "qtd_vertices": 23947347,
+      "direcionado": true,
+      "valorado": true,
+      "instituicao_id": 5
+    },
+    {
+      "id": 10,
+      "nome": "wiki-Talk",
+      "versao": "2013",
+      "area": "Knowledge Graph",
+      "tamanho_arquivo": 1200000000,
+      "qtd_arestas": 5021410,
+      "qtd_vertices": 2394385,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 11,
+      "nome": "web-Google",
+      "versao": "1.0",
+      "area": "Web Graph",
+      "tamanho_arquivo": 850000000,
+      "qtd_arestas": 5105039,
+      "qtd_vertices": 875713,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 13
+    },
+    {
+      "id": 12,
+      "nome": "amazon0601",
+      "versao": "1.0",
+      "area": "Co-Purchasing",
+      "tamanho_arquivo": 450000000,
+      "qtd_arestas": 3387388,
+      "qtd_vertices": 403394,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 13,
+      "nome": "cit-Patents",
+      "versao": "1.0",
+      "area": "Citation Network",
+      "tamanho_arquivo": 3200000000,
+      "qtd_arestas": 16518948,
+      "qtd_vertices": 3774768,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 14,
+      "nome": "bio-mouse-gene",
+      "versao": "2.1",
+      "area": "Bioinformatics",
+      "tamanho_arquivo": 680000000,
+      "qtd_arestas": 14500210,
+      "qtd_vertices": 45100,
+      "direcionado": false,
+      "valorado": true,
+      "instituicao_id": 15
+    },
+    {
+      "id": 15,
+      "nome": "reddit-hyperlinks",
+      "versao": "2019",
+      "area": "Community Network",
+      "tamanho_arquivo": 1800000000,
+      "qtd_arestas": 858490,
+      "qtd_vertices": 55863,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 4
+    },
+    {
+      "id": 16,
+      "nome": "brazil-highways",
+      "versao": "1.0",
+      "area": "Road Network",
+      "tamanho_arquivo": 350000000,
+      "qtd_arestas": 1245000,
+      "qtd_vertices": 450000,
+      "direcionado": true,
+      "valorado": true,
+      "instituicao_id": 16
+    },
+    {
+      "id": 17,
+      "nome": "usp-academic-coauthors",
+      "versao": "2024",
+      "area": "Collaboration Network",
+      "tamanho_arquivo": 120000000,
+      "qtd_arestas": 850000,
+      "qtd_vertices": 120000,
+      "direcionado": false,
+      "valorado": false,
+      "instituicao_id": 17
+    },
+    {
+      "id": 18,
+      "nome": "synth-powerlaw-100m",
+      "versao": "1.0",
+      "area": "Synthetic Scale-Free",
+      "tamanho_arquivo": 12000000000,
+      "qtd_arestas": 100000000,
+      "qtd_vertices": 10000000,
+      "direcionado": true,
+      "valorado": false,
+      "instituicao_id": 18
+    }
+  ],
+  "benchmark": [
+    {
+      "tempo": 2.345,
+      "data_benchmark": "2023-11-15",
+      "dataset_id": 1,
+      "ambiente_id": 1,
+      "implementacao_id": 1
+    },
+    {
+      "tempo": 1.23,
+      "data_benchmark": "2023-11-15",
+      "dataset_id": 1,
+      "ambiente_id": 1,
+      "implementacao_id": 2
+    },
+    {
+      "tempo": 0.742,
+      "data_benchmark": "2023-11-20",
+      "dataset_id": 1,
+      "ambiente_id": 4,
+      "implementacao_id": 13
+    },
+    {
+      "tempo": 0.089,
+      "data_benchmark": "2023-11-20",
+      "dataset_id": 1,
+      "ambiente_id": 5,
+      "implementacao_id": 29
+    },
+    {
+      "tempo": 0.042,
+      "data_benchmark": "2024-02-10",
+      "dataset_id": 1,
+      "ambiente_id": 10,
+      "implementacao_id": 39
+    },
+    {
+      "tempo": 1.85,
+      "data_benchmark": "2023-11-20",
+      "dataset_id": 1,
+      "ambiente_id": 2,
+      "implementacao_id": 5
+    },
+    {
+      "tempo": 0.98,
+      "data_benchmark": "2023-11-20",
+      "dataset_id": 1,
+      "ambiente_id": 7,
+      "implementacao_id": 21
+    },
+    {
+      "tempo": 4.56,
+      "data_benchmark": "2023-11-20",
+      "dataset_id": 1,
+      "ambiente_id": 4,
+      "implementacao_id": 37
+    },
+    {
+      "tempo": 15.42,
+      "data_benchmark": "2019-01-10",
+      "dataset_id": 3,
+      "ambiente_id": 3,
+      "implementacao_id": 10
+    },
+    {
+      "tempo": 8.45,
+      "data_benchmark": "2023-12-05",
+      "dataset_id": 3,
+      "ambiente_id": 1,
+      "implementacao_id": 1
+    },
+    {
+      "tempo": 4.21,
+      "data_benchmark": "2023-12-05",
+      "dataset_id": 3,
+      "ambiente_id": 4,
+      "implementacao_id": 13
+    },
+    {
+      "tempo": 9.1,
+      "data_benchmark": "2023-12-05",
+      "dataset_id": 3,
+      "ambiente_id": 2,
+      "implementacao_id": 5
+    },
+    {
+      "tempo": 3.95,
+      "data_benchmark": "2023-12-05",
+      "dataset_id": 3,
+      "ambiente_id": 7,
+      "implementacao_id": 21
+    },
+    {
+      "tempo": 0.48,
+      "data_benchmark": "2024-02-15",
+      "dataset_id": 3,
+      "ambiente_id": 10,
+      "implementacao_id": 39
+    },
+    {
+      "tempo": 18.9,
+      "data_benchmark": "2023-12-05",
+      "dataset_id": 3,
+      "ambiente_id": 6,
+      "implementacao_id": 19
+    },
+    {
+      "tempo": 7.1536,
+      "data_benchmark": "2022-09-01",
+      "dataset_id": 2,
+      "ambiente_id": 2,
+      "implementacao_id": 5
+    },
+    {
+      "tempo": 5.92,
+      "data_benchmark": "2023-12-10",
+      "dataset_id": 2,
+      "ambiente_id": 1,
+      "implementacao_id": 1
+    },
+    {
+      "tempo": 3.12,
+      "data_benchmark": "2023-12-10",
+      "dataset_id": 2,
+      "ambiente_id": 4,
+      "implementacao_id": 13
+    },
+    {
+      "tempo": 2.89,
+      "data_benchmark": "2023-12-10",
+      "dataset_id": 2,
+      "ambiente_id": 7,
+      "implementacao_id": 21
+    },
+    {
+      "tempo": 1.15,
+      "data_benchmark": "2024-03-01",
+      "dataset_id": 2,
+      "ambiente_id": 10,
+      "implementacao_id": 39
+    },
+    {
+      "tempo": 0.85,
+      "data_benchmark": "2013-02-01",
+      "dataset_id": 6,
+      "ambiente_id": 4,
+      "implementacao_id": 13
+    },
+    {
+      "tempo": 1.05,
+      "data_benchmark": "2024-01-15",
+      "dataset_id": 6,
+      "ambiente_id": 1,
+      "implementacao_id": 1
+    },
+    {
+      "tempo": 1.34,
+      "data_benchmark": "2024-01-15",
+      "dataset_id": 6,
+      "ambiente_id": 2,
+      "implementacao_id": 5
+    },
+    {
+      "tempo": 0.185,
+      "data_benchmark": "2024-01-15",
+      "dataset_id": 6,
+      "ambiente_id": 5,
+      "implementacao_id": 29
+    },
+    {
+      "tempo": 0.092,
+      "data_benchmark": "2024-01-15",
+      "dataset_id": 6,
+      "ambiente_id": 10,
+      "implementacao_id": 40
+    },
+    {
+      "tempo": 0.12,
+      "data_benchmark": "2016-01-20",
+      "dataset_id": 9,
+      "ambiente_id": 5,
+      "implementacao_id": 29
+    },
+    {
+      "tempo": 0.45,
+      "data_benchmark": "2023-11-05",
+      "dataset_id": 9,
+      "ambiente_id": 4,
+      "implementacao_id": 16
+    },
+    {
+      "tempo": 0.38,
+      "data_benchmark": "2023-11-05",
+      "dataset_id": 9,
+      "ambiente_id": 8,
+      "implementacao_id": 28
+    },
+    {
+      "tempo": 0.21,
+      "data_benchmark": "2024-02-18",
+      "dataset_id": 11,
+      "ambiente_id": 13,
+      "implementacao_id": 13
+    },
+    {
+      "tempo": 0.18,
+      "data_benchmark": "2024-02-18",
+      "dataset_id": 11,
+      "ambiente_id": 14,
+      "implementacao_id": 29
+    },
+    {
+      "tempo": 0.065,
+      "data_benchmark": "2024-02-18",
+      "dataset_id": 11,
+      "ambiente_id": 13,
+      "implementacao_id": 39
+    }
+  ],
+  "estrutura_de_dados": [
+    {
+      "id": 1,
+      "nome": "CSR (Compressed Sparse Row)",
+      "complexidade_id": 1
+    },
+    {
+      "id": 2,
+      "nome": "Lista de Adjacência",
+      "complexidade_id": 2
+    },
+    {
+      "id": 3,
+      "nome": "PCSR (Packed CSR)",
+      "complexidade_id": 11
+    },
+    {
+      "id": 4,
+      "nome": "Edge List",
+      "complexidade_id": 8
+    },
+    {
+      "id": 5,
+      "nome": "XPBuffer",
+      "complexidade_id": 7
+    },
+    {
+      "id": 6,
+      "nome": "Block-based CSR",
+      "complexidade_id": 6
+    },
+    {
+      "id": 7,
+      "nome": "Matriz de Adjacência",
+      "complexidade_id": 9
+    },
+    {
+      "id": 8,
+      "nome": "Hash Map de Vértices",
+      "complexidade_id": 4
+    },
+    {
+      "id": 9,
+      "nome": "CSC (Compressed Sparse Column)",
+      "complexidade_id": 1
+    },
+    {
+      "id": 10,
+      "nome": "Grafos em Disco (GraphChi)",
+      "complexidade_id": 10
+    },
+    {
+      "id": 11,
+      "nome": "GPU Compressed Frontier",
+      "complexidade_id": 12
+    },
+    {
+      "id": 12,
+      "nome": "Dynamic Adjacency Trees",
+      "complexidade_id": 3
+    },
+    {
+      "id": 13,
+      "nome": "LSM Graph Store",
+      "complexidade_id": 13
+    }
+  ],
+  "implementacao_estrutura_dados": [
+    {
+      "estrutura_id": 6,
+      "implementacao_id": 1
+    },
+    {
+      "estrutura_id": 5,
+      "implementacao_id": 6
+    },
+    {
+      "estrutura_id": 4,
+      "implementacao_id": 10
+    },
+    {
+      "estrutura_id": 1,
+      "implementacao_id": 13
+    },
+    {
+      "estrutura_id": 10,
+      "implementacao_id": 18
+    },
+    {
+      "estrutura_id": 11,
+      "implementacao_id": 29
+    },
+    {
+      "estrutura_id": 11,
+      "implementacao_id": 39
+    },
+    {
+      "estrutura_id": 12,
+      "implementacao_id": 25
+    },
+    {
+      "estrutura_id": 8,
+      "implementacao_id": 45
+    }
+  ],
+  "pessoa": [
+    {
+      "id": 1,
+      "cpf": "11111111111",
+      "nome": "Abdullah Al Raqibul Islam",
+      "cargo": "PhD Student"
+    },
+    {
+      "id": 2,
+      "cpf": "22222222222",
+      "nome": "Dong Dai",
+      "cargo": "Professor"
+    },
+    {
+      "id": 3,
+      "cpf": "33333333333",
+      "nome": "Rui Wang",
+      "cargo": "Researcher"
+    },
+    {
+      "id": 4,
+      "cpf": "44444444444",
+      "nome": "Pradeep Kumar",
+      "cargo": "PhD Student"
+    },
+    {
+      "id": 5,
+      "cpf": "55555555555",
+      "nome": "H. Howie Huang",
+      "cargo": "Professor"
+    },
+    {
+      "id": 6,
+      "cpf": "66666666666",
+      "nome": "Julian Shun",
+      "cargo": "Professor"
+    },
+    {
+      "id": 7,
+      "cpf": "77777777777",
+      "nome": "Aapo Kyrola",
+      "cargo": "Researcher"
+    },
+    {
+      "id": 8,
+      "cpf": "88888888888",
+      "nome": "Xiaowei Zhu",
+      "cargo": "Professor"
+    },
+    {
+      "id": 9,
+      "cpf": "99999999999",
+      "nome": "Keshav Pingali",
+      "cargo": "Professor"
+    },
+    {
+      "id": 10,
+      "cpf": "10101010101",
+      "nome": "Yangzihao Wang",
+      "cargo": "Researcher"
+    },
+    {
+      "id": 11,
+      "cpf": "12121212121",
+      "nome": "Matei Zaharia",
+      "cargo": "Associate Professor"
+    },
+    {
+      "id": 12,
+      "cpf": "13131313131",
+      "nome": "Joseph E. Gonzalez",
+      "cargo": "Associate Professor"
+    },
+    {
+      "id": 13,
+      "cpf": "14141414141",
+      "nome": "Carlos Guestrin",
+      "cargo": "Professor"
+    },
+    {
+      "id": 14,
+      "cpf": "15151515151",
+      "nome": "Grzegorz Malewicz",
+      "cargo": "Senior Research Scientist"
+    },
+    {
+      "id": 15,
+      "cpf": "16161616161",
+      "nome": "Tim Davis",
+      "cargo": "Professor"
+    },
+    {
+      "id": 16,
+      "cpf": "17171717171",
+      "nome": "Leslie Valiant",
+      "cargo": "Professor Emeritus"
+    },
+    {
+      "id": 17,
+      "cpf": "18181818181",
+      "nome": "John D. Owens",
+      "cargo": "Professor"
+    },
+    {
+      "id": 18,
+      "cpf": "19191919191",
+      "nome": "Wenting Zheng",
+      "cargo": "Assistant Professor"
+    },
+    {
+      "id": 19,
+      "cpf": "20202020202",
+      "nome": "Torsten Hoefler",
+      "cargo": "Professor"
+    },
+    {
+      "id": 20,
+      "cpf": "21212121212",
+      "nome": "Michael Stonebraker",
+      "cargo": "Professor"
+    },
+    {
+      "id": 21,
+      "cpf": "23232323232",
+      "nome": "Jennifer Widom",
+      "cargo": "Professor"
+    },
+    {
+      "id": 22,
+      "cpf": "24242424242",
+      "nome": "Jure Leskovec",
+      "cargo": "Professor"
+    },
+    {
+      "id": 23,
+      "cpf": "25252525252",
+      "nome": "Eduardo Morgado",
+      "cargo": "Professor Titular"
+    },
+    {
+      "id": 24,
+      "cpf": "26262626262",
+      "nome": "Celso Oliveira",
+      "cargo": "Professor Associado"
+    },
+    {
+      "id": 25,
+      "cpf": "27272727272",
+      "nome": "Mariana Alvim",
+      "cargo": "Pesquisadora Doutora"
+    },
+    {
+      "id": 26,
+      "cpf": "28282828282",
+      "nome": "Lucas Rodrigues",
+      "cargo": "Doutorando"
+    },
+    {
+      "id": 27,
+      "cpf": "29292929292",
+      "nome": "Beatriz Castilho",
+      "cargo": "Professora Doutora"
+    },
+    {
+      "id": 28,
+      "cpf": "30303030303",
+      "nome": "Renato Franca",
+      "cargo": "Pesquisador Sênior"
+    },
+    {
+      "id": 29,
+      "cpf": "31313131313",
+      "nome": "Camila Guimaraes",
+      "cargo": "Doutoranda"
+    },
+    {
+      "id": 30,
+      "cpf": "32323232323",
+      "nome": "Fernando Magalhaes",
+      "cargo": "Professor Titular"
+    },
+    {
+      "id": 31,
+      "cpf": "33333333334",
+      "nome": "Juliana Takahashi",
+      "cargo": "Pesquisadora"
+    },
+    {
+      "id": 32,
+      "cpf": "34343434343",
+      "nome": "Thiago Sampaio",
+      "cargo": "Engenheiro de Dados"
+    },
+    {
+      "id": 33,
+      "cpf": "35353535353",
+      "nome": "Patricia Fontes",
+      "cargo": "Engenheira de Sistemas"
+    }
+  ],
+  "implementacao": [
+    {
+      "id": 1,
+      "framework_id": 1,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 2,
+      "framework_id": 1,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 3,
+      "framework_id": 1,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 4,
+      "framework_id": 1,
+      "algoritmo_id": 4
+    },
+    {
+      "id": 5,
+      "framework_id": 2,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 6,
+      "framework_id": 2,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 7,
+      "framework_id": 2,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 8,
+      "framework_id": 2,
+      "algoritmo_id": 6
+    },
+    {
+      "id": 9,
+      "framework_id": 3,
+      "algoritmo_id": 5
+    },
+    {
+      "id": 10,
+      "framework_id": 3,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 11,
+      "framework_id": 3,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 12,
+      "framework_id": 3,
+      "algoritmo_id": 4
+    },
+    {
+      "id": 13,
+      "framework_id": 4,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 14,
+      "framework_id": 4,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 15,
+      "framework_id": 4,
+      "algoritmo_id": 7
+    },
+    {
+      "id": 16,
+      "framework_id": 4,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 17,
+      "framework_id": 4,
+      "algoritmo_id": 5
+    },
+    {
+      "id": 18,
+      "framework_id": 5,
+      "algoritmo_id": 4
+    },
+    {
+      "id": 19,
+      "framework_id": 5,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 20,
+      "framework_id": 5,
+      "algoritmo_id": 6
+    },
+    {
+      "id": 21,
+      "framework_id": 6,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 22,
+      "framework_id": 6,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 23,
+      "framework_id": 6,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 24,
+      "framework_id": 6,
+      "algoritmo_id": 4
+    },
+    {
+      "id": 25,
+      "framework_id": 7,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 26,
+      "framework_id": 7,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 27,
+      "framework_id": 7,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 28,
+      "framework_id": 7,
+      "algoritmo_id": 14
+    },
+    {
+      "id": 29,
+      "framework_id": 8,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 30,
+      "framework_id": 8,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 31,
+      "framework_id": 8,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 32,
+      "framework_id": 8,
+      "algoritmo_id": 7
+    },
+    {
+      "id": 33,
+      "framework_id": 9,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 34,
+      "framework_id": 9,
+      "algoritmo_id": 4
+    },
+    {
+      "id": 35,
+      "framework_id": 11,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 36,
+      "framework_id": 11,
+      "algoritmo_id": 3
+    },
+    {
+      "id": 37,
+      "framework_id": 12,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 38,
+      "framework_id": 12,
+      "algoritmo_id": 11
+    },
+    {
+      "id": 39,
+      "framework_id": 13,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 40,
+      "framework_id": 13,
+      "algoritmo_id": 11
+    },
+    {
+      "id": 41,
+      "framework_id": 13,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 42,
+      "framework_id": 13,
+      "algoritmo_id": 7
+    },
+    {
+      "id": 43,
+      "framework_id": 14,
+      "algoritmo_id": 1
+    },
+    {
+      "id": 44,
+      "framework_id": 14,
+      "algoritmo_id": 2
+    },
+    {
+      "id": 45,
+      "framework_id": 16,
+      "algoritmo_id": 14
+    },
+    {
+      "id": 46,
+      "framework_id": 16,
+      "algoritmo_id": 15
+    }
+  ],
+  "aplicacao_aplicacao": [
+    {
+      "aplicacao_base_id": 1,
+      "aplicacao_nova_id": 2
+    },
+    {
+      "aplicacao_base_id": 7,
+      "aplicacao_nova_id": 3
+    },
+    {
+      "aplicacao_base_id": 4,
+      "aplicacao_nova_id": 9
+    },
+    {
+      "aplicacao_base_id": 2,
+      "aplicacao_nova_id": 10
+    },
+    {
+      "aplicacao_base_id": 3,
+      "aplicacao_nova_id": 8
+    },
+    {
+      "aplicacao_base_id": 10,
+      "aplicacao_nova_id": 12
+    },
+    {
+      "aplicacao_base_id": 14,
+      "aplicacao_nova_id": 15
+    }
+  ],
+  "publicacao": [
+    {
+      "veiculo_id": 1,
+      "artigo_id": 1,
+      "pesquisador_id": 1
+    },
+    {
+      "veiculo_id": 1,
+      "artigo_id": 1,
+      "pesquisador_id": 2
+    },
+    {
+      "veiculo_id": 2,
+      "artigo_id": 2,
+      "pesquisador_id": 3
+    },
+    {
+      "veiculo_id": 3,
+      "artigo_id": 3,
+      "pesquisador_id": 4
+    },
+    {
+      "veiculo_id": 3,
+      "artigo_id": 3,
+      "pesquisador_id": 5
+    },
+    {
+      "veiculo_id": 4,
+      "artigo_id": 4,
+      "pesquisador_id": 6
+    },
+    {
+      "veiculo_id": 5,
+      "artigo_id": 5,
+      "pesquisador_id": 7
+    },
+    {
+      "veiculo_id": 6,
+      "artigo_id": 6,
+      "pesquisador_id": 8
+    },
+    {
+      "veiculo_id": 7,
+      "artigo_id": 7,
+      "pesquisador_id": 9
+    },
+    {
+      "veiculo_id": 8,
+      "artigo_id": 8,
+      "pesquisador_id": 10
+    },
+    {
+      "veiculo_id": 8,
+      "artigo_id": 8,
+      "pesquisador_id": 17
+    },
+    {
+      "veiculo_id": 10,
+      "artigo_id": 11,
+      "pesquisador_id": 14
+    },
+    {
+      "veiculo_id": 6,
+      "artigo_id": 12,
+      "pesquisador_id": 11
+    },
+    {
+      "veiculo_id": 6,
+      "artigo_id": 12,
+      "pesquisador_id": 12
+    },
+    {
+      "veiculo_id": 13,
+      "artigo_id": 19,
+      "pesquisador_id": 17
+    },
+    {
+      "veiculo_id": 15,
+      "artigo_id": 22,
+      "pesquisador_id": 22
+    },
+    {
+      "veiculo_id": 15,
+      "artigo_id": 22,
+      "pesquisador_id": 25
+    },
+    {
+      "veiculo_id": 16,
+      "artigo_id": 23,
+      "pesquisador_id": 26
+    },
+    {
+      "veiculo_id": 16,
+      "artigo_id": 23,
+      "pesquisador_id": 27
+    },
+    {
+      "veiculo_id": 13,
+      "artigo_id": 21,
+      "pesquisador_id": 23
+    }
+  ],
+  "implementacao_aplicacao": [
+    {
+      "aplicacao_id": 1,
+      "implementacao_id": 13
+    },
+    {
+      "aplicacao_id": 7,
+      "implementacao_id": 5
+    },
+    {
+      "aplicacao_id": 3,
+      "implementacao_id": 9
+    },
+    {
+      "aplicacao_id": 4,
+      "implementacao_id": 29
+    },
+    {
+      "aplicacao_id": 2,
+      "implementacao_id": 2
+    },
+    {
+      "aplicacao_id": 10,
+      "implementacao_id": 38
+    },
+    {
+      "aplicacao_id": 8,
+      "implementacao_id": 42
+    },
+    {
+      "aplicacao_id": 12,
+      "implementacao_id": 22
+    }
+  ],
+  "aplicacao_tecnica_otimizacao": [
+    {
+      "tecnica_id": 5,
+      "implementacao_id": 5,
+      "data_aplicacao": "2022-01-15"
+    },
+    {
+      "tecnica_id": 1,
+      "implementacao_id": 13,
+      "data_aplicacao": "2013-01-10"
+    },
+    {
+      "tecnica_id": 3,
+      "implementacao_id": 9,
+      "data_aplicacao": "2018-06-20"
+    },
+    {
+      "tecnica_id": 2,
+      "implementacao_id": 18,
+      "data_aplicacao": "2012-05-10"
+    },
+    {
+      "tecnica_id": 9,
+      "implementacao_id": 2,
+      "data_aplicacao": "2023-08-01"
+    },
+    {
+      "tecnica_id": 12,
+      "implementacao_id": 29,
+      "data_aplicacao": "2016-01-15"
+    },
+    {
+      "tecnica_id": 4,
+      "implementacao_id": 33,
+      "data_aplicacao": "2012-06-01"
+    },
+    {
+      "tecnica_id": 11,
+      "implementacao_id": 28,
+      "data_aplicacao": "2013-07-22"
+    },
+    {
+      "tecnica_id": 10,
+      "implementacao_id": 21,
+      "data_aplicacao": "2016-04-10"
+    },
+    {
+      "tecnica_id": 7,
+      "implementacao_id": 15,
+      "data_aplicacao": "2014-03-12"
+    }
+  ],
+  "instituicao": [
+    {
+      "id": 1,
+      "nome": "UNC Charlotte",
+      "data_fundacao": "1946-09-23",
+      "localizacao": "Charlotte, North Carolina, USA"
+    },
+    {
+      "id": 2,
+      "nome": "Zhejiang University",
+      "data_fundacao": "1897-05-21",
+      "localizacao": "Hangzhou, Zhejiang, China"
+    },
+    {
+      "id": 3,
+      "nome": "George Washington University",
+      "data_fundacao": "1821-02-09",
+      "localizacao": "Washington, D.C., USA"
+    },
+    {
+      "id": 4,
+      "nome": "Stanford University",
+      "data_fundacao": "1885-10-01",
+      "localizacao": "Stanford, California, USA"
+    },
+    {
+      "id": 5,
+      "nome": "MIT",
+      "data_fundacao": "1861-04-10",
+      "localizacao": "Cambridge, Massachusetts, USA"
+    },
+    {
+      "id": 6,
+      "nome": "Carnegie Mellon University",
+      "data_fundacao": "1900-11-15",
+      "localizacao": "Pittsburgh, Pennsylvania, USA"
+    },
+    {
+      "id": 7,
+      "nome": "Tsinghua University",
+      "data_fundacao": "1911-04-29",
+      "localizacao": "Beijing, China"
+    },
+    {
+      "id": 8,
+      "nome": "University of Texas at Austin",
+      "data_fundacao": "1883-09-15",
+      "localizacao": "Austin, Texas, USA"
+    },
+    {
+      "id": 9,
+      "nome": "UC Davis",
+      "data_fundacao": "1905-01-01",
+      "localizacao": "Davis, California, USA"
+    },
+    {
+      "id": 10,
+      "nome": "Microsoft Research",
+      "data_fundacao": "1991-09-01",
+      "localizacao": "Redmond, Washington, USA"
+    },
+    {
+      "id": 11,
+      "nome": "UC Berkeley",
+      "data_fundacao": "1868-03-23",
+      "localizacao": "Berkeley, California, USA"
+    },
+    {
+      "id": 12,
+      "nome": "ETH Zurich",
+      "data_fundacao": "1855-02-07",
+      "localizacao": "Zurich, Switzerland"
+    },
+    {
+      "id": 13,
+      "nome": "Google Research",
+      "data_fundacao": "1998-09-04",
+      "localizacao": "Mountain View, California, USA"
+    },
+    {
+      "id": 14,
+      "nome": "Texas A&M University",
+      "data_fundacao": "1876-10-04",
+      "localizacao": "College Station, Texas, USA"
+    },
+    {
+      "id": 15,
+      "nome": "Harvard University",
+      "data_fundacao": "1636-09-08",
+      "localizacao": "Cambridge, Massachusetts, USA"
+    },
+    {
+      "id": 16,
+      "nome": "UNESP",
+      "data_fundacao": "1976-01-30",
+      "localizacao": "Sao Paulo, Brasil"
+    },
+    {
+      "id": 17,
+      "nome": "USP",
+      "data_fundacao": "1934-01-25",
+      "localizacao": "Sao Paulo, Brasil"
+    },
+    {
+      "id": 18,
+      "nome": "UNICAMP",
+      "data_fundacao": "1966-10-05",
+      "localizacao": "Campinas, Sao Paulo, Brasil"
+    },
+    {
+      "id": 19,
+      "nome": "Intel Labs",
+      "data_fundacao": "1968-07-18",
+      "localizacao": "Santa Clara, California, USA"
+    },
+    {
+      "id": 20,
+      "nome": "Nvidia Research",
+      "data_fundacao": "1993-04-05",
+      "localizacao": "Santa Clara, California, USA"
+    }
+  ],
+  "complexidade": [
+    {
+      "id": 1,
+      "tipo_alocacao": "Array Estático",
+      "complexidade_busca": "O(1)",
+      "complexidade_insercao": "O(N)"
+    },
+    {
+      "id": 2,
+      "tipo_alocacao": "Lista Encadeada",
+      "complexidade_busca": "O(N)",
+      "complexidade_insercao": "O(1)"
+    },
+    {
+      "id": 3,
+      "tipo_alocacao": "Árvore Balanceada",
+      "complexidade_busca": "O(log N)",
+      "complexidade_insercao": "O(log N)"
+    },
+    {
+      "id": 4,
+      "tipo_alocacao": "Tabela Hash",
+      "complexidade_busca": "O(1)",
+      "complexidade_insercao": "O(1)"
+    },
+    {
+      "id": 5,
+      "tipo_alocacao": "Matriz Esparsa",
+      "complexidade_busca": "O(1)",
+      "complexidade_insercao": "O(V)"
+    },
+    {
+      "id": 6,
+      "tipo_alocacao": "Alocação em Bloco PMEM",
+      "complexidade_busca": "O(log N)",
+      "complexidade_insercao": "O(1) amortizado"
+    },
+    {
+      "id": 7,
+      "tipo_alocacao": "Buffer Hierárquico",
+      "complexidade_busca": "O(1)",
+      "complexidade_insercao": "O(1) amortizado"
+    },
+    {
+      "id": 8,
+      "tipo_alocacao": "Log Append-Only",
+      "complexidade_busca": "O(N)",
+      "complexidade_insercao": "O(1)"
+    },
+    {
+      "id": 9,
+      "tipo_alocacao": "Matriz Densa",
+      "complexidade_busca": "O(1)",
+      "complexidade_insercao": "O(1)"
+    },
+    {
+      "id": 10,
+      "tipo_alocacao": "B-Tree em Disco",
+      "complexidade_busca": "O(log N)",
+      "complexidade_insercao": "O(log N)"
+    },
+    {
+      "id": 11,
+      "tipo_alocacao": "Packed Memory Array",
+      "complexidade_busca": "O(log N)",
+      "complexidade_insercao": "O(log^2 N) amort."
+    },
+    {
+      "id": 12,
+      "tipo_alocacao": "Array Indexado por GPU",
+      "complexidade_busca": "O(1)",
+      "complexidade_insercao": "O(N)"
+    },
+    {
+      "id": 13,
+      "tipo_alocacao": "LSM-Tree",
+      "complexidade_busca": "O(log N)",
+      "complexidade_insercao": "O(1) amortizado"
+    }
+  ],
+  "avaliacao_artigo": [
+    {
+      "artigo_id": 1,
+      "implementacao_id": 1
+    },
+    {
+      "artigo_id": 1,
+      "implementacao_id": 2
+    },
+    {
+      "artigo_id": 2,
+      "implementacao_id": 5
+    },
+    {
+      "artigo_id": 2,
+      "implementacao_id": 6
+    },
+    {
+      "artigo_id": 3,
+      "implementacao_id": 9
+    },
+    {
+      "artigo_id": 3,
+      "implementacao_id": 10
+    },
+    {
+      "artigo_id": 4,
+      "implementacao_id": 13
+    },
+    {
+      "artigo_id": 5,
+      "implementacao_id": 18
+    },
+    {
+      "artigo_id": 8,
+      "implementacao_id": 29
+    },
+    {
+      "artigo_id": 6,
+      "implementacao_id": 21
+    },
+    {
+      "artigo_id": 11,
+      "implementacao_id": 35
+    },
+    {
+      "artigo_id": 12,
+      "implementacao_id": 37
+    },
+    {
+      "artigo_id": 19,
+      "implementacao_id": 39
+    },
+    {
+      "artigo_id": 19,
+      "implementacao_id": 40
+    }
+  ],
+  "veiculo": [
+    {
+      "id": 1,
+      "nome": "ACM Conference",
+      "edicao": 2024,
+      "area": "HPC",
+      "tipo": "Conferência",
+      "data_publicacao": "2024-03-05",
+      "local_publicacao": "USA",
+      "paginas": 13,
+      "instituicao_id": 1
+    },
+    {
+      "id": 2,
+      "nome": "IEEE/ACM MICRO",
+      "edicao": "55th",
+      "area": "Microarchitecture",
+      "tipo": "Conferência",
+      "data_publicacao": "2022-10-01",
+      "local_publicacao": "Chicago, IL, USA",
+      "paginas": 15,
+      "instituicao_id": 2
+    },
+    {
+      "id": 3,
+      "nome": "USENIX FAST",
+      "edicao": "17th",
+      "area": "Storage",
+      "tipo": "Conferência",
+      "data_publicacao": "2019-02-25",
+      "local_publicacao": "Boston, MA, USA",
+      "paginas": 15,
+      "instituicao_id": 3
+    },
+    {
+      "id": 4,
+      "nome": "PPoPP",
+      "edicao": "18th",
+      "area": "Parallel Programming",
+      "tipo": "Conferência",
+      "data_publicacao": "2013-02-23",
+      "local_publicacao": "Shenzhen, China",
+      "paginas": 12,
+      "instituicao_id": 5
+    },
+    {
+      "id": 5,
+      "nome": "OSDI",
+      "edicao": "10th",
+      "area": "Operating Systems",
+      "tipo": "Conferência",
+      "data_publicacao": "2012-10-08",
+      "local_publicacao": "Hollywood, CA, USA",
+      "paginas": 14,
+      "instituicao_id": 6
+    },
+    {
+      "id": 6,
+      "nome": "OSDI",
+      "edicao": "12th",
+      "area": "Operating Systems",
+      "tipo": "Conferência",
+      "data_publicacao": "2016-11-02",
+      "local_publicacao": "Savannah, GA, USA",
+      "paginas": 16,
+      "instituicao_id": 7
+    },
+    {
+      "id": 7,
+      "nome": "SOSP",
+      "edicao": "24th",
+      "area": "Operating Systems",
+      "tipo": "Conferência",
+      "data_publicacao": "2013-10-22",
+      "local_publicacao": "Farmington, PA, USA",
+      "paginas": 15,
+      "instituicao_id": 8
+    },
+    {
+      "id": 8,
+      "nome": "PPoPP",
+      "edicao": "21st",
+      "area": "Parallel Programming",
+      "tipo": "Conferência",
+      "data_publicacao": "2016-03-12",
+      "local_publicacao": "Barcelona, Spain",
+      "paginas": 13,
+      "instituicao_id": 9
+    },
+    {
+      "id": 9,
+      "nome": "VLDB",
+      "edicao": "42nd",
+      "area": "Databases",
+      "tipo": "Conferência",
+      "data_publicacao": "2015-08-01",
+      "local_publicacao": "Kohala Coast, HI, USA",
+      "paginas": 12,
+      "instituicao_id": 4
+    },
+    {
+      "id": 10,
+      "nome": "ACM SIGMOD",
+      "edicao": 2010,
+      "area": "Data Management",
+      "tipo": "Conferência",
+      "data_publicacao": "2010-06-06",
+      "local_publicacao": "Indianapolis, IN, USA",
+      "paginas": 14,
+      "instituicao_id": 13
+    },
+    {
+      "id": 11,
+      "nome": "USENIX ATC",
+      "edicao": 2014,
+      "area": "Computer Systems",
+      "tipo": "Conferência",
+      "data_publicacao": "2014-06-19",
+      "local_publicacao": "Philadelphia, PA, USA",
+      "paginas": 13,
+      "instituicao_id": 11
+    },
+    {
+      "id": 12,
+      "nome": "ACM SIGMOD",
+      "edicao": 2020,
+      "area": "Databases",
+      "tipo": "Conferência",
+      "data_publicacao": "2020-06-14",
+      "local_publicacao": "Portland, OR, USA",
+      "paginas": 16,
+      "instituicao_id": 10
+    },
+    {
+      "id": 13,
+      "nome": "IEEE TPDS",
+      "edicao": "Vol. 28",
+      "area": "Parallel and Distributed Systems",
+      "tipo": "Revista",
+      "data_publicacao": "2017-04-01",
+      "local_publicacao": "Piscataway, NJ, USA",
+      "paginas": 14,
+      "instituicao_id": 12
+    },
+    {
+      "id": 14,
+      "nome": "ACM TODS",
+      "edicao": "Vol. 45",
+      "area": "Database Systems",
+      "tipo": "Revista",
+      "data_publicacao": "2020-09-15",
+      "local_publicacao": "New York, NY, USA",
+      "paginas": 28,
+      "instituicao_id": 5
+    },
+    {
+      "id": 15,
+      "nome": "SBAC-PAD",
+      "edicao": "35th",
+      "area": "Computer Architecture & High Performance",
+      "tipo": "Conferência",
+      "data_publicacao": "2023-10-18",
+      "local_publicacao": "Porto Alegre, Brasil",
+      "paginas": 10,
+      "instituicao_id": 16
+    },
+    {
+      "id": 16,
+      "nome": "JIDM",
+      "edicao": "Vol. 13",
+      "area": "Information and Data Management",
+      "tipo": "Revista",
+      "data_publicacao": "2022-08-12",
+      "local_publicacao": "Belo Horizonte, Brasil",
+      "paginas": 16,
+      "instituicao_id": 17
+    }
+  ],
+  "artigo_artigo": [
+    {
+      "artigo_citando_id": 1,
+      "artigo_citado_id": 2
+    },
+    {
+      "artigo_citando_id": 1,
+      "artigo_citado_id": 3
+    },
+    {
+      "artigo_citando_id": 1,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 1,
+      "artigo_citado_id": 18
+    },
+    {
+      "artigo_citando_id": 2,
+      "artigo_citado_id": 3
+    },
+    {
+      "artigo_citando_id": 2,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 2,
+      "artigo_citado_id": 6
+    },
+    {
+      "artigo_citando_id": 2,
+      "artigo_citado_id": 17
+    },
+    {
+      "artigo_citando_id": 3,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 3,
+      "artigo_citado_id": 5
+    },
+    {
+      "artigo_citando_id": 3,
+      "artigo_citado_id": 6
+    },
+    {
+      "artigo_citando_id": 4,
+      "artigo_citado_id": 5
+    },
+    {
+      "artigo_citando_id": 4,
+      "artigo_citado_id": 7
+    },
+    {
+      "artigo_citando_id": 4,
+      "artigo_citado_id": 9
+    },
+    {
+      "artigo_citando_id": 4,
+      "artigo_citado_id": 11
+    },
+    {
+      "artigo_citando_id": 6,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 6,
+      "artigo_citado_id": 5
+    },
+    {
+      "artigo_citando_id": 6,
+      "artigo_citado_id": 9
+    },
+    {
+      "artigo_citando_id": 8,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 8,
+      "artigo_citado_id": 16
+    },
+    {
+      "artigo_citando_id": 19,
+      "artigo_citado_id": 8
+    },
+    {
+      "artigo_citando_id": 19,
+      "artigo_citado_id": 25
+    },
+    {
+      "artigo_citando_id": 12,
+      "artigo_citado_id": 11
+    },
+    {
+      "artigo_citando_id": 12,
+      "artigo_citado_id": 9
+    },
+    {
+      "artigo_citando_id": 13,
+      "artigo_citado_id": 12
+    },
+    {
+      "artigo_citando_id": 13,
+      "artigo_citado_id": 6
+    },
+    {
+      "artigo_citando_id": 22,
+      "artigo_citado_id": 2
+    },
+    {
+      "artigo_citando_id": 22,
+      "artigo_citado_id": 17
+    },
+    {
+      "artigo_citando_id": 23,
+      "artigo_citado_id": 24
+    },
+    {
+      "artigo_citando_id": 21,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 7,
+      "artigo_citado_id": 4
+    },
+    {
+      "artigo_citando_id": 5,
+      "artigo_citado_id": 3
+    },
+    {
+      "artigo_citando_id": 17,
+      "artigo_citado_id": 18
+    },
+    {
+      "artigo_citando_id": 18,
+      "artigo_citado_id": 1
+    },
+    {
+      "artigo_citando_id": 16,
+      "artigo_citado_id": 9
+    },
+    {
+      "artigo_citando_id": 9,
+      "artigo_citado_id": 19
+    }
+  ]
+}

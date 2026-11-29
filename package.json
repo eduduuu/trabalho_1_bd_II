@@ -10,6 +10,7 @@
     "dev:client": "cd client && npm run dev",
     "build:client": "cd client && npm run build",
     "db:setup": "node database/setup.js",
+    "db:seed:mongo": "node database/seed-mongo.js",
     "db:migrate:mongo": "node database/migrate-to-mongo.js",
     "mongo:start": "docker compose up -d",
     "mongo:stop": "docker compose down",
