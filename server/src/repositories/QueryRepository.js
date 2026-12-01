@@ -1,8 +1,13 @@
 import { getDatabaseAdapter } from '../config/db.js';
+import { cached } from '../config/cache.js';
 
 export class QueryRepository {
   get adapter() {
     return getDatabaseAdapter();
+  }
+
+  _key(name) {
+    return `${this.adapter.getAdapterName()}:${name}`;
   }
 
   async runComplexQuery(queryId, params) {
@@ -14,15 +19,15 @@ export class QueryRepository {
   }
 
   async getMetadata() {
-    return await this.adapter.getEntitiesMetadata();
+    return await cached(this._key('metadata'), () => this.adapter.getEntitiesMetadata());
   }
 
   async getDashboardInsights() {
-    return await this.adapter.getDashboardInsights();
+    return await cached(this._key('insights'), () => this.adapter.getDashboardInsights());
   }
 
   async getForeignKeysLookup() {
-    return await this.adapter.getForeignKeysLookup();
+    return await cached(this._key('lookups'), () => this.adapter.getForeignKeysLookup());
   }
 
   async getStatus() {

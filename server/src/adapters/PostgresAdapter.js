@@ -258,61 +258,59 @@ export class PostgresAdapter extends IDatabaseAdapter {
   }
 
   async getEntitiesMetadata() {
-    const tablesRes = await this.pool.query(`
-      SELECT table_name 
-      FROM information_schema.tables 
-      WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
-      ORDER BY table_name;
-    `);
-
-    const entities = [];
-
-    for (const row of tablesRes.rows) {
-      const tableName = row.table_name;
-
-      // Columns
-      const colRes = await this.pool.query(`
+    const [tablesRes, colRes, pkRes] = await Promise.all([
+      this.pool.query(`
+        SELECT table_name 
+        FROM information_schema.tables 
+        WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
+        ORDER BY table_name;
+      `),
+      this.pool.query(`
         SELECT 
+          c.table_name,
           c.column_name, 
           c.data_type, 
           c.is_nullable,
           c.column_default,
           c.character_maximum_length
         FROM information_schema.columns c
-        WHERE c.table_schema = 'public' AND lower(c.table_name) = lower($1)
-        ORDER BY c.ordinal_position;
-      `, [tableName]);
-
-      // Primary keys
-      const pkRes = await this.pool.query(`
-        SELECT kcu.column_name
+        WHERE c.table_schema = 'public'
+        ORDER BY c.table_name, c.ordinal_position;
+      `),
+      this.pool.query(`
+        SELECT tc.table_name, kcu.column_name
         FROM information_schema.table_constraints tc
         JOIN information_schema.key_column_usage kcu
           ON tc.constraint_name = kcu.constraint_name
           AND tc.table_schema = kcu.table_schema
         WHERE tc.constraint_type = 'PRIMARY KEY'
-          AND tc.table_schema = 'public'
-          AND lower(tc.table_name) = lower($1);
-      `, [tableName]);
+          AND tc.table_schema = 'public';
+      `),
+    ]);
 
-      // Row count
-      const countRes = await this.pool.query(`SELECT COUNT(*) AS total FROM "${tableName}";`);
+    const tableNames = tablesRes.rows.map((r) => r.table_name);
 
-      entities.push({
-        name: tableName,
-        rowCount: parseInt(countRes.rows[0].total, 10),
-        primaryKeys: pkRes.rows.map(r => r.column_name),
-        columns: colRes.rows.map(c => ({
+    // Contagem de todas as tabelas em uma unica consulta
+    const countSql = tableNames
+      .map((t) => `SELECT '${t.replace(/'/g, "''")}' AS table_name, COUNT(*) AS total FROM "${t.replace(/"/g, '""')}"`)
+      .join(' UNION ALL ');
+    const countRes = tableNames.length ? await this.pool.query(countSql) : { rows: [] };
+    const counts = new Map(countRes.rows.map((r) => [r.table_name, parseInt(r.total, 10)]));
+
+    return tableNames.map((tableName) => ({
+      name: tableName,
+      rowCount: counts.get(tableName) || 0,
+      primaryKeys: pkRes.rows.filter((r) => r.table_name === tableName).map((r) => r.column_name),
+      columns: colRes.rows
+        .filter((c) => c.table_name === tableName)
+        .map((c) => ({
           name: c.column_name,
           type: c.data_type,
           isNullable: c.is_nullable === 'YES',
           default: c.column_default,
           maxLength: c.character_maximum_length,
         })),
-      });
-    }
-
-    return entities;
+    }));
   }
 
   async getDashboardInsights() {
